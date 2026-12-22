@@ -1,0 +1,1087 @@
+{
+  "powertools": "3.42.1",
+  "runs": {
+    "SQLite": {
+      "version": "3.55.0",
+      "rows": [
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 2,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        }
+      ]
+    },
+    "DuckDB": {
+      "version": "2.0.1",
+      "rows": [
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": false,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "full",
+          "effects": 0,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 1,
+          "guard": true,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 2,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "full",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": false,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "before",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "before",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "rollback",
+          "rival": false,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "rollback",
+          "rival": true,
+          "initial": 0,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": false,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_commit",
+          "rival": true,
+          "initial": 1,
+          "saved": false,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 2,
+          "store": [
+            "start",
+            "delete",
+            "start",
+            "complete"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_return",
+          "rival": false,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        },
+        {
+          "cap": 2,
+          "guard": true,
+          "fault": "after_return",
+          "rival": true,
+          "initial": 1,
+          "saved": true,
+          "reply": "booked",
+          "effects": 1,
+          "calls": 1,
+          "store": [
+            "start",
+            "complete",
+            "hit"
+          ]
+        }
+      ]
+    }
+  }
+}

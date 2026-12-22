@@ -1,0 +1,35 @@
+{
+  "orders": 1264,
+  "successful": 538,
+  "rules": {
+    "five_early": {
+      "scores": {
+        "defer_seen": 118,
+        "defer_unseen": 147,
+        "correct": 273
+      },
+      "first_error": null
+    },
+    "account_and_S": {
+      "scores": {
+        "wrong": 163,
+        "correct": 375
+      },
+      "first_error": {
+        "sequence": "LRQT",
+        "predicted": 2,
+        "actual": 1,
+        "reading": [
+          2,
+          0
+        ]
+      }
+    },
+    "original": {
+      "scores": {
+        "correct": 538
+      },
+      "first_error": null
+    }
+  }
+}
