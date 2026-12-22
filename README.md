@@ -1,14 +1,43 @@
-# RetryLab
+<h1 align="center">RetryLab</h1>
+<p align="center"><b>After a timeout, can a successful retry prove that a booking happened exactly once?</b></p>
 
-Sam asks an agent to book one seat. The call times out. A second worker retries with the same key and gets **Booked**. Can the worker promise Sam exactly one seat?
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.12" /></a>
+  <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-3.55.0-003B57?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="SQLite 3.55.0" /></a>
+  <a href="https://duckdb.org/"><img src="https://img.shields.io/badge/DuckDB-2.0.1-222222?style=flat-square&amp;logo=duckdb&amp;logoColor=FFF000" alt="DuckDB 2.0.1" /></a>
+  <a href="results/replay.json"><img src="https://img.shields.io/badge/SQL_histories-1%2C930-14665A?style=flat-square" alt="1,930 recorded histories" /></a>
+</p>
 
-**[Try the same-key example](https://ojusave.github.io/retrylab/#receipt)** · [Explore all five retry policies](https://ojusave.github.io/retrylab/) · [Reproduce the experiments](#reproduce-the-experiments)
+<p align="center">
+  <a href="https://ojusave.github.io/retrylab/#receipt"><b>Try the demo</b></a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#reproduce-the-experiments">Reproduce the experiments</a>
+</p>
 
-RetryLab replays 1,930 database histories. Pick what the caller can observe, compare two histories that agree on those observations, and test a rule that predicts the final booking count. Everything runs in the browser using recorded local SQL results. You can also open [docs/index.html](docs/index.html) directly after cloning.
+Sam’s agent asks for one seat. The request times out. A second worker uses the same idempotency key and gets **Booked**. In one history, Sam has one seat. In another, the service deletes the saved reply before the original request arrives. It treats that late request as new and books a second seat.
 
-[![Two timelines show identical readings at inspection. The delayed original adds a second seat in history B.](docs/receipt.png)](https://ojusave.github.io/retrylab/#receipt)
+RetryLab lets you choose what the caller can see. Compare the two histories, write a decision rule and find the first case that breaks it.
 
-## Try to distinguish two outcomes
+<p align="center">
+  <a href="https://ojusave.github.io/retrylab/#receipt"><img src="docs/receipt.png" alt="Two booking histories agree on all five early checks. Only the delayed original in history B adds a second seat." width="960" /></a>
+</p>
+<p align="center"><em>Five early checks give identical answers in 57 histories. Of those, 52 end with one booking and five end with two.</em></p>
+
+## Run locally
+
+Open [the live demo](https://ojusave.github.io/retrylab/) or clone the repository and open `docs/index.html` in a browser. The explorer works offline with recorded SQL results. No API keys, database server or package install required.
+
+```sh
+git clone https://github.com/ojusave/retrylab.git
+cd retrylab
+python3 src/test_lab.py -v
+```
+
+The last command runs the SQLite checks, including a replay of all 1,930 cases, with the Python standard library.
+
+## How it works
 
 The service saves a receipt under the request key in the same transaction as the booking. A repeated key returns the saved answer while the receipt exists. Deleting a receipt leaves the booking intact.
 
@@ -23,7 +52,7 @@ The service saves a receipt under the request key in the same transaction as the
 
 1. Open the [example](https://ojusave.github.io/retrylab/#receipt). With two seats available and **Delete after inspection** selected, five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
 2. Open **Test a rule**. Predict one seat for that group. Inspect the first wrong answer, then choose **Show safest exact answers**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
-3. Compare **Final only** with **At inspection + final**. The original might have booked before the retry or after inspection. A single final indicator cannot tell you which. Comparing both readings resolves every successful retry in this setting.
+3. Compare **Final only** with **At inspection + final**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
 4. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
 
 ## What the numbers mean
@@ -43,6 +72,32 @@ The target is the number of bookings for Sam’s original instruction. A second 
 - **Event order.** Lookup (L), retry decision (R) and inspection (Q) always occur in that order. The original attempt (O), a competing customer (P) and Sam’s other purchase (S) may each appear once or be absent. The initial snapshot predates all writes.
 - **Evidence.** For a fixed policy, capacity and reply, group histories by identical readings. A group is ambiguous when its members have different final counts. The solver searches eight possible checks. The tests independently check all 256 subsets in each of the 18 response classes.
 - **Scope.** Writes are serialized, bookings are append-only and delivery faults are simulated. Settlement means no outstanding write can arrive later. A timer alone cannot certify that. A real service may expose neither that guarantee nor the identity of the attempt that inserted a row.
+
+## Architecture
+
+The Python scripts generate the evidence. The browser groups the recorded histories by the checks you select. If two histories in a group have different final counts, the caller needs more evidence to give an exact answer.
+
+```mermaid
+flowchart TD
+    S["193 event orders × 2 capacities × 5 policies"] --> L["SQLite"]
+    S --> D["DuckDB"]
+    S --> M["Python model"]
+    L --> V["Compare each row"]
+    D --> V
+    M --> V
+    V --> R["Recorded results"]
+    R --> B["Offline explorer"]
+    B --> P["Compare histories"]
+    B --> T["Test a decision rule"]
+```
+
+| Start here | What to inspect |
+| --- | --- |
+| [SQL replay and Python model](src/lab.py) | Generate event orders and compare outcomes on both engines. |
+| [Receipt timing tests](src/test_late.py) | Pair the same histories before and after changing how long receipts survive. |
+| [Browser controls](src/template.html) | Select evidence, score a rule and export the cases. |
+| [Recorded histories](results/replay.json) | Inspect the event order, observed readings and final rows for each case. |
+| [Result verification](src/verify.py) | Compare a fresh run with the recorded evidence. |
 
 ## Reproduce the experiments
 
