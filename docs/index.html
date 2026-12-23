@@ -80,13 +80,13 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 /* Guided steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);list-style:none}
 .steps li+li{border-left:1px solid var(--line)}
-.steps button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;padding:16px 24px 18px;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-start}
+.steps button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;padding:14px 24px 15px;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-start}
 .steps li:first-child button{padding-left:40px}
 .steps button:hover{background:var(--fill)}
 .steps button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .steps b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em}
 .steps b i{font-style:normal;color:var(--faint);margin-right:8px}
-.steps span{display:block;color:var(--soft);font-size:14px;line-height:1.45;margin-top:4px;text-wrap:pretty}
+
 .steps button[aria-current=step]{background:var(--surface)}
 .steps button[aria-current=step]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink)}
 
@@ -148,7 +148,7 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 .split>div{padding:36px 40px}
 .split>div+div{border-left:1px solid var(--line)}
 .split h3{font-size:20px;letter-spacing:-.025em}
-.split h3+p{color:var(--soft);margin:4px 0 20px;text-wrap:pretty}
+.split h3{margin-bottom:18px}
 fieldset+fieldset{margin-top:18px}
 legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
 .check{display:flex;align-items:center;gap:11px;min-height:36px;margin:0 -10px;padding:0 10px;border-radius:6px;cursor:pointer}
@@ -158,9 +158,9 @@ legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
 .check input:checked:after{content:"";width:9px;height:5px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .check:has(:checked){font-weight:500}
 .split .row{margin-top:22px}
-#status{margin-top:14px}#status:empty{display:none}
-#timing{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-#timing p{color:var(--soft);font-size:14px}#timing .row{margin-top:10px}
+
+
+
 .groups{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 .group{all:unset;box-sizing:border-box;display:block;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px 10px;font-size:13px;line-height:1.4;color:var(--soft)}
 .group.mixed{border-color:var(--red-line);cursor:pointer;color:var(--ink)}
@@ -174,23 +174,23 @@ legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
 .legend span{display:flex;align-items:center;gap:7px}
 
 /* Lower sections */
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
-.two h2{font-size:28px}
-.two .soft{margin-top:12px;text-wrap:pretty}
+
+
+
 .panel{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
-.rule{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px}
-.rule b{font-weight:600}
-.rule .reads{display:block;color:var(--soft)}.rule strong{font-weight:500;color:var(--ink)}
-.rule select{flex:none;width:140px}
+
+
+
+#ruleRows td{padding-block:7px}#ruleRows td b{margin:0}#ruleRows td:last-child,#ruleHead th:last-child{width:140px}#ruleRows select{width:100px;padding-block:6px}th small{display:block;font-size:12px;font-weight:400}.panel .foot{border-top:1px solid var(--line)}
 .foot{padding:16px 20px;background:var(--bg)}
-#score{margin-bottom:14px;font-size:15px}
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-top:28px}
-.tabs button{all:unset;cursor:pointer;padding:10px 0;font-size:15px;color:var(--soft);margin-bottom:-1px;border-bottom:2px solid transparent}
+#score{margin-top:12px;font-size:15px}#score:empty{display:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:10px 0;font-size:15px;color:var(--soft);margin-bottom:-1px;border-bottom:2px solid transparent}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:500;border-color:var(--ink)}
 .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
-.view{padding-top:24px}.view .sentence{margin:18px 0 20px;font-size:16px}
-.scroll{overflow-x:auto}
+.view{padding-top:26px}.view h2{font-size:24px;margin-bottom:18px}.view .sentence{margin:0 0 18px;font-size:16px}.view .note{margin-top:14px}
+.scroll,.wide{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-weight:500;color:var(--faint);font-size:13px;white-space:nowrap}
 th,td{text-align:left;padding:12px 20px;border-bottom:1px solid var(--line)}
@@ -201,24 +201,19 @@ td b{font-weight:600;margin-left:6px}
 tr.twin td{background:var(--blue-bg)}
 tr.twin td:first-child{box-shadow:inset 3px 0 var(--blue)}
 .view .why{font-size:15px}
-.defs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.defs>div{padding:32px 40px}
-.defs>div+div{border-left:1px solid var(--line)}
-.defs p{color:var(--soft);font-size:14px;margin-top:6px;text-wrap:pretty}
-.defs h3:not(:first-child){margin-top:22px}
+.help summary{cursor:pointer;font-weight:500}.help ul{margin:14px 0 0;padding-left:18px;color:var(--soft);max-width:80ch}.help li+li{margin-top:6px}
 footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:1240px){.tl{--name:104px;--house:128px}}
 @media(max-width:1000px){
-  .cell,.split>div,.defs>div{padding-inline:24px}.head,footer{padding-inline:24px}
+  .cell,.split>div{padding-inline:24px}.head,footer{padding-inline:24px}
   .steps{grid-template-columns:1fr 1fr}
   .steps li:nth-child(3){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}
   .steps li:nth-child(odd) button{padding-left:24px}
-  .two{grid-template-columns:1fr;gap:24px}
   .split{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:1px solid var(--line)}
 }
 @media(max-width:760px){
-  .cell,.split>div,.defs>div{padding:28px 16px}.head,footer{padding-inline:16px}
+  .cell,.split>div{padding:28px 16px}.head,footer{padding-inline:16px}
   .frame{border-inline:0}
   .intro{padding-block:36px 32px}
   .lead{font-size:17px}h2{font-size:26px}
@@ -226,10 +221,8 @@ footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-c
   .sentence{font-size:17px}.sentence .row{margin:6px 0 0}
   .sentence select{padding-block:9px}
   .steps button,.steps li:nth-child(odd) button{padding:14px 16px 16px}
-  .steps span{font-size:13px}
   .under{display:block}.under .row{margin-top:16px}
   .check{min-height:44px}
-  .defs{grid-template-columns:1fr}.defs>div+div{border-left:0;border-top:1px solid var(--line)}
   .scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .scroll table,.scroll tbody{display:block}
   .scroll tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px;border-bottom:1px solid var(--line)}
@@ -240,7 +233,8 @@ footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-c
   .scroll td:first-child:before{display:none}
   .scroll tr.twin{background:var(--blue-bg);box-shadow:inset 3px 0 var(--blue)}
   .scroll tr.twin td{background:none;box-shadow:none}
-  .rule{padding-inline:14px}.rule select{width:136px}
+  .wide th,.wide td{padding:8px 5px;font-size:14px}.wide th{white-space:normal;font-size:12px;line-height:1.3;vertical-align:bottom}.wide th small{font-size:11px}.wide th:first-child,.wide td:first-child{padding-left:12px}.wide td:last-child,.wide th:last-child{width:92px!important;padding-right:10px}#ruleRows select{width:82px;font-size:16px;padding:8px 22px 8px 10px;background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%}
+  .tabs{gap:14px}.tabs button{font-size:14px}
 }
 @media(max-width:1080px){
   /* Turn the timeline: time runs down, histories sit side by side */
@@ -267,96 +261,81 @@ footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-c
 <div class="frame">
 <header class="head">
   <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h12a2 2 0 0 1 2 2v5h-2a2 2 0 0 0-2 2v2H8v-2a2 2 0 0 0-2-2H4V5a2 2 0 0 1 2-2z"/><path d="M2 11.5h3.5a1 1 0 0 1 1 1V15.500h11v-3a1 1 0 0 1 1-1H22V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>RetryLab</div>
-  <nav aria-label="Site"><a href="https://github.com/ojusave/retrylab">Code and results</a>
+  <nav aria-label="Site"><a href="https://github.com/ojusave/retrylab">GitHub</a>
   <button class="icon" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></nav>
 </header>
 
 <main>
 <section class="cell intro">
   <h1>Did Sam book exactly one seat?</h1>
-  <p class="lead">Sam’s app timed out, tried again and heard “Booked”. The first request could still arrive.</p>
+  <p class="lead">The retry says Booked. The first request may still arrive.</p>
 </section>
 
 <ol class="steps" id="steps"></ol>
 
 <section class="cell" id="stage">
   <div class="sentence">
-    <label>The show has <select id="cap" aria-label="Seats left"><option value="1">one seat</option><option value="2" selected>two seats</option></select></label> left. The app
-    <label><select id="mode" aria-label="What the app does after the timeout"><option value="fresh">retries with a new key</option><option value="retain">retries with the same key, still saved</option><option value="prune">retries with the same key, already deleted</option><option value="late">retries with the same key, deleted after it looks</option><option value="wait">does not retry</option></select></label>
+    <label><select id="cap" aria-label="Seats left"><option value="1">One seat</option><option value="2" selected>Two seats</option></select></label> left. The app
+    <label><select id="mode" aria-label="What the app does after the timeout"><option value="fresh">retries with a new key</option><option value="retain">retries with the same key</option><option value="prune">retries with a deleted key</option><option value="late">retries, key deleted later</option><option value="wait">does not retry</option></select></label>
     <label>and hears <select id="reply" aria-label="The service’s reply"></select></label>
   </div>
-  <div class="verdict" id="verdict" aria-live="polite"><div><h2 id="result"></h2><p id="summary"></p></div></div>
+  <div class="verdict" id="verdict" aria-live="polite"><h2 id="result"></h2><p id="summary"></p></div>
   <div id="timeline"></div>
-  <div class="under"><p class="why" id="explain"></p><div class="row"><button id="more">Show another pair</button><button id="export">Download histories</button><button id="reset">Start over</button></div></div>
+  <div class="under"><p class="why" id="explain"></p><div class="row"><button id="more">Next pair</button><button id="export">Download</button><button id="reset">Reset</button></div></div>
 </section>
 
 <section class="split">
   <div>
-    <h3>What can the app check?</h3>
-    <p>Each check adds one answer to the blue row.</p>
+    <h3>What the app checks</h3>
     <div id="probes"></div>
-    <div class="row"><button id="solve" class="main">Find the fewest checks</button><button id="now">Check everything before it stops looking</button></div>
-    <p id="status" class="soft" aria-live="polite"></p>
-    <div id="timing" hidden><p>The service deletes the key right after the second look. Compare the first request’s booking at one time or at two.</p><div class="row"><button id="finalOnly">At the end only</button><button id="bothTimes">Second look and end</button></div></div>
+    <div class="row"><button id="solve" class="main">Fewest checks</button><button id="now">All early checks</button></div>
   </div>
   <div>
-    <h3>What could have happened?</h3>
-    <p id="groupsNote"></p>
+    <h3>Every possible history</h3>
     <div class="groups" id="groups"></div>
-    <div class="legend"><span><i class="u e0"></i>No seat for this order</span><span><i class="u"></i>One seat</span><span><i class="u e2"></i>Two seats</span></div>
-    <p class="note" id="tip" style="margin-top:16px"></p>
+    <div class="legend"><span><i class="u e0"></i>No seat</span><span><i class="u"></i>One</span><span><i class="u e2"></i>Two</span></div>
   </div>
 </section>
 
-<section class="cell two" id="rules">
-  <div><h2>Write the app’s rule</h2><p class="soft">For each thing the app might see, say how many seats Sam has, or say you don’t know. Then test your rule on every history.</p><p class="note" style="margin-top:16px">Changing the settings or checks clears your answers.</p></div>
-  <div class="panel"><div id="ruleRows"></div>
-    <div class="foot"><p id="score" aria-live="polite"></p><div class="row"><button id="checkRule" class="main">Test my rule</button><button id="bestRule">Show the safest rule</button><button id="exportRule">Download my rule</button></div></div></div>
-</section>
+<section class="cell" id="more-tests">
+  <div class="tabs" role="tablist" aria-label="More tests"><button role="tab" id="tab-rules" aria-controls="rules" aria-selected="true">Write a rule</button><button role="tab" id="tab-challenge" aria-controls="challenge" aria-selected="false" tabindex="-1">Another order</button><button role="tab" id="tab-crash" aria-controls="crash" aria-selected="false" tabindex="-1">Killed worker</button><button role="tab" id="tab-boundary" aria-controls="boundary" aria-selected="false" tabindex="-1">Lost reply</button></div>
 
-<section class="cell" id="challenge">
-  <h2>Counting Sam’s seats can fool the app</h2>
-  <p class="soft" style="max-width:76ch;margin:12px 0 24px;font-size:16px">One repair is to count Sam’s seats at the end and subtract the other order you know about. It works until Sam places an order you don’t know about. Every answer in the blue row is the same here, and so is Sam’s total.</p>
-  <div id="challengeTimeline"></div>
-  <p class="why">Only the first request’s own booking tells these apart. A service should say which request created each booking.</p>
-</section>
-
-<section class="cell" id="library">
-  <h2>It happens in a real library</h2>
-  <p class="soft" style="max-width:76ch;margin-top:12px;font-size:16px">These runs use the idempotency decorator from Powertools for AWS Lambda (Python) 3.42.1. It keeps its record of the request apart from the booking.</p>
-  <div class="tabs" role="tablist" aria-label="Library experiments"><button role="tab" id="tab-crash" aria-controls="crash" aria-selected="true">Killed worker</button><button role="tab" id="tab-boundary" aria-controls="boundary" aria-selected="false" tabindex="-1">Lost reply</button></div>
-  <div class="view" id="crash" role="tabpanel" aria-labelledby="tab-crash">
-    <p class="soft" style="max-width:76ch">The first worker is killed, paused or cut off. A second worker retries with the same key.</p>
-    <div class="sentence"><label>The show has <select id="kc" aria-label="Seats left"><option value="2">two seats</option><option value="1">one seat</option></select></label> left. The retry comes <label><select id="kr" aria-label="When the retry comes"><option value="after">after</option><option value="before">before</option></select></label> the library’s record expires. The booking <label><select id="kg" aria-label="Booking rule"><option value="0">takes any free seat</option><option value="1">looks for Sam’s order first</option></select></label></div>
-    <div class="panel scroll"><table><thead><tr><th>First worker</th><th>Retry hears</th><th>Record says</th><th>Seats when the app looks</th><th>Seats in the end</th></tr></thead><tbody id="crashRows"></tbody></table></div>
-    <p id="crashNote" class="why" aria-live="polite"></p>
-    <p class="note" id="crashScope" style="margin:12px 0 16px"></p><button id="downloadCrash">Download these six cases</button>
+  <div class="view" id="rules" role="tabpanel" aria-labelledby="tab-rules">
+    <h2>How many seats should the app report?</h2>
+    <div class="panel"><div class="wide"><table><thead id="ruleHead"></thead><tbody id="ruleRows"></tbody></table></div>
+      <div class="foot"><div class="row"><button id="checkRule" class="main">Test</button><button id="bestRule">Safest rule</button><button id="exportRule">Download</button></div><p id="score" aria-live="polite"></p></div></div>
   </div>
+
+  <div class="view" id="challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+    <h2>A second order looks like a duplicate</h2>
+    <div id="challengeTimeline"></div>
+  </div>
+
+  <div class="view" id="crash" role="tabpanel" aria-labelledby="tab-crash" hidden>
+    <div class="sentence"><label><select id="kc" aria-label="Seats left"><option value="2">Two seats</option><option value="1">One seat</option></select></label> left. Retry <label><select id="kr" aria-label="When the retry comes"><option value="after">after</option><option value="before">before</option></select></label> the record expires. Booking <label><select id="kg" aria-label="Booking rule"><option value="0">takes any seat</option><option value="1">checks the order first</option></select></label></div>
+    <div class="panel scroll"><table><thead><tr><th>First worker</th><th>Retry hears</th><th>Record</th><th>Seats seen</th><th>Seats in the end</th></tr></thead><tbody id="crashRows"></tbody></table></div>
+    <div class="under"><p id="crashNote" class="why" aria-live="polite"></p><div class="row"><button id="downloadCrash">Download</button></div></div>
+    <p class="note" id="crashScope"></p>
+  </div>
+
   <div class="view" id="boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden>
-    <p class="soft" style="max-width:76ch">The first call stops at one of four points and the app only sees a timeout. It retries with the same key.</p>
-    <div class="sentence"><label>The show has <select id="bc" aria-label="Seats left"><option value="2">two seats</option><option value="1">one seat</option></select></label> left. Before the retry, <label><select id="br" aria-label="Between the attempts"><option value="0">nobody else books</option><option value="1">Pat tries to book</option></select></label> . The booking <label><select id="bg" aria-label="Booking rule"><option value="0">takes any free seat</option><option value="1">looks for Sam’s order first</option></select></label></div>
-    <div class="panel scroll"><table><thead><tr><th>First call stopped</th><th>Seats before the retry</th><th>First record</th><th>Retry hears</th><th>Seats in the end</th></tr></thead><tbody id="boundaryRows"></tbody></table></div>
-    <p id="interpret" class="why" aria-live="polite"></p>
-    <p class="note" style="margin:12px 0 16px">The app sees only the retry’s reply. SQLite and DuckDB agreed on all 32 cases. The decorator ran locally with one worker and an in-memory store.</p><button id="downloadBoundary">Download these four cases</button>
+    <div class="sentence"><label><select id="bc" aria-label="Seats left"><option value="2">Two seats</option><option value="1">One seat</option></select></label> left. <label><select id="br" aria-label="Between the attempts"><option value="0">Nobody else books</option><option value="1">Pat tries to book</option></select></label> Booking <label><select id="bg" aria-label="Booking rule"><option value="0">takes any seat</option><option value="1">checks the order first</option></select></label></div>
+    <div class="panel scroll"><table><thead><tr><th>First call stopped</th><th>Seats before retry</th><th>Record</th><th>Retry hears</th><th>Seats in the end</th></tr></thead><tbody id="boundaryRows"></tbody></table></div>
+    <div class="under"><p id="interpret" class="why" aria-live="polite"></p><div class="row"><button id="downloadBoundary">Download</button></div></div>
+    <p class="note">Powertools for AWS Lambda 3.42.1, run locally. Same result on SQLite and DuckDB.</p>
   </div>
 </section>
 
-<section class="defs" id="notes" aria-label="How to read this page">
-  <div>
-    <h3>What each history contains</h3><p>A lookup, a retry decision and a second look, always in that order. The first request, an order by Pat and another order by Sam can each fall anywhere or not happen. That makes 193 orders of events for every setting.</p>
-    <h3>What counts as a seat</h3><p>Only seats for Sam’s first order. A retry can return a saved reply without booking anything. Bookings are never cancelled.</p>
-  </div>
-  <div>
-    <h3>When the app looks</h3><p>The first look comes before the retry and the second after it. The first request can still arrive later. “In the end” needs a real guarantee that nothing is still on its way. Waiting for a timer is not that guarantee.</p>
-    <h3>What happens to the key</h3><p>A saved key returns the first reply. Once it is deleted, a request with the same key counts as new. Deleting it never removes a booking.</p>
-  </div>
-  <div>
-    <h3>How the checks are scored</h3><p>Histories with the same answers form a group. A set of checks works when every group agrees on the final count. The page tries all eight checks and finds the smallest sets.</p>
-    <h3>What the numbers mean</h3><p>These are counts of constructed cases, not how often this happens. You can <a href="https://github.com/ojusave/retrylab#reproduce-the-experiments">run every experiment yourself</a>.</p>
-  </div>
-</section>
+<details class="cell help" id="notes"><summary>How it works</summary>
+  <ul>
+    <li>The app looks once before the retry and once after. The first request can land at any time.</li>
+    <li>A saved key returns the first reply. A deleted key counts as new.</li>
+    <li>Histories with the same answers share a group. A group with two outcomes is in doubt.</li>
+    <li>“In the end” needs proof that nothing is still on its way. A timer is not proof.</li>
+  </ul>
+</details>
 </main>
-<footer class="note"><span id="audit"></span><span>Works offline. Nothing you do here is sent anywhere.</span></footer>
+<footer class="note"><span id="audit"></span><a href="https://github.com/ojusave/retrylab#reproduce-the-experiments">Run it yourself</a></footer>
 </div>
 
 <script>
@@ -367,11 +346,10 @@ const crashData={"versions":{"powertools":"3.42.1","moto":"5.2.7","SQLite":"3.55
 
 const el=id=>document.getElementById(id);
 const labels={
-  F:'First request’s booking, before the retry',owner:'How many seats Sam has',original:'First request’s booking',
-  key:'Saved reply for the first key',other:'Sam’s other order',
-  settledOwner:'How many seats Sam has in the end',settledOther:'Sam’s other order in the end',settledOriginal:'First request’s booking in the end'};
-const short={F:'First request booked',owner:'Sam’s seats',original:'First request booked',key:'Saved reply',other:'Other order booked',
-  settledOwner:'Sam’s seats',settledOther:'Other order booked',settledOriginal:'First request booked'};
+  F:'First request booked',owner:'Sam’s seats',original:'First request booked',key:'Saved reply',other:'Sam’s other order',
+  settledOwner:'Sam’s seats',settledOther:'Sam’s other order',settledOriginal:'First request booked'};
+const short={F:'First request',owner:'Seats',original:'First request',key:'Saved reply',other:'Other order',
+  settledOwner:'Seats',settledOther:'Other order',settledOriginal:'First request'};
 const keys=Object.keys(labels),early=keys.slice(0,5);
 const names={booked:'Booked',full:'Sold out',skipped:'nothing'};
 const seatWord=['no seat','one seat','two seats'];
@@ -395,13 +373,12 @@ function plot(r){
     else if(a==='Q'){g=3;if(r.mode==='late')gaps[3].push({kind:'key',text:'Key deleted'})}
     else if(a==='R'){
       if(r.mode==='prune')gaps[1].push({kind:'key',text:'Key deleted'});
-      retry={kind:kind('R'),text:r.mode==='wait'?'No retry':made.has('R')?(twice==='R'?'Retry books again':'Retry books'):r.reply==='full'?'Retry finds no seat':'Retry gets the saved reply'};g=2;
+      retry={kind:kind('R'),text:r.mode==='wait'?'No retry':made.has('R')?'Retry':r.reply==='full'?'Retry, full':'Retry, saved reply'};g=2;
     }
     else gaps[g].push({kind:kind(a),text:
-      a==='O'?(twice==='O'?'First request books again':made.has('O')?'First request books':'First request adds nothing'):
-      a==='P'?(made.has('P')?'Pat books':'Pat finds no seat'):
-      a==='T'?'Another order by Sam':
-      made.has('S')?'Sam places another order':'Sam’s other order fails'});
+      a==='O'?(made.has('O')?'First request':'First request, no effect'):
+      a==='P'?(made.has('P')?'Pat':'Pat, full'):
+      a==='T'||made.has('S')?'Other order':'Other order, full'});
   }
   return {gaps,retry,mine:mine.length,late:r.seq.includes('O')};
 }
@@ -414,10 +391,10 @@ function timeline(target,show,ks){
   const got=k=>at[k].filter(x=>ks.includes(x));
   const sees=[
     {x:'start',head:'Request',lines:['<span>Timed out</span>']},
-    {x:'L',head:'First look',lines:got('L').length?got('L').map(value):['<span>An old copy, no booking</span>']},
+    {x:'L',head:'First look',lines:got('L').length?got('L').map(value):['<span>No booking</span>']},
     {x:'R',head:'Retry',lines:['<span>'+(show[0].reply==='skipped'?'Not sent':names[show[0].reply])+'</span>']},
-    {x:'Q',head:'Second look',lines:got('Q').length?got('Q').map(value):['<span>Nothing checked</span>']},
-    {x:'end',head:got('end').length?'In the end':'Then it stops looking',lines:got('end').map(value)}];
+    {x:'Q',head:'Second look',lines:got('Q').length?got('Q').map(value):['<span>Not checked</span>']},
+    {x:'end',head:got('end').length?'In the end':'Not seen',lines:got('end').map(value)}];
   // An answer that differs needs a second line for its two values.
   sees.forEach(s=>s.size=s.lines.reduce((n,l)=>n+(l.includes('diff')?2:1),0));
   // Phone layout: time runs down the page, so every row needs a height in pixels.
@@ -443,25 +420,25 @@ function timeline(target,show,ks){
     marks.forEach(([e,x,yy],i)=>{
       out+='<i class="dot '+e.kind+'" '+spot(x,yy)+'></i><span class="say '+e.kind+((i-base)%2?' down':' up')+'" '+spot(x,yy)+'>'+e.text+'</span>';
     });
-    const taken=r.rows.map(row=>({who:row[0]==='Sam'&&'OR'.includes(row[1])?'Sam':row[0]==='Sam'?'Sam, other order':row[0],mine:'OR'.includes(row[1])}));
+    const taken=r.rows.map(row=>({who:row[0]==='Sam'&&'OR'.includes(row[1])?'Sam':row[0]==='Sam'?'Sam, other':row[0],mine:'OR'.includes(row[1])}));
     let n=0;
     const seats=Array.from({length:r.cap},(_,k)=>{
       const t=taken[k];if(!t)return '<figure>'+seat('')+'Free</figure>';
       if(t.mine)n++;
       return '<figure>'+seat(t.mine?(n===2?'twice':'mine'):'taken')+t.who+'</figure>';
     }).join('');
-    return '<div class="lane"><div class="name"><b>History '+'AB'[i]+'</b><span>First request '+(p.late?(r.seq.indexOf('O')>r.seq.indexOf('Q')?'arrives late':'arrives'):'is lost')+'</span></div><div class="track">'+out+'</div><div class="house"><p class="'+(r.effects===2?'twice':'')+'">'+seatWord[r.effects][0].toUpperCase()+seatWord[r.effects].slice(1)+'</p><div class="seats">'+seats+'</div></div></div>';
+    return '<div class="lane"><div class="name"><b>History '+'AB'[i]+'</b><span>First request '+(p.late?(r.seq.indexOf('O')>r.seq.indexOf('Q')?'late':'arrives'):'lost')+'</span></div><div class="track">'+out+'</div><div class="house"><p class="'+(r.effects===2?'twice':'')+'">'+seatWord[r.effects][0].toUpperCase()+seatWord[r.effects].slice(1)+'</p><div class="seats">'+seats+'</div></div></div>';
   };
   const tight=plots.some(p=>p.gaps.some(g=>g.length>3));
   target.innerHTML='<div class="tl'+(tight?' tight':'')+'" style="--h:'+h+';--strip:'+(56+19*Math.max(...sees.map(s=>s.size)))+'px"><div class="strip"><div class="name">What the app sees</div><div class="track">'+
     ['L','R','Q','end'].map(k=>'<i class="guide" '+spot(X[k],0)+'></i>').join('')+
     sees.map(s=>'<div class="see" style="--x:'+X[s.x]+';--y:'+ys[s.x]+';--sh:'+hs[s.x]+'"><b>'+s.head+'</b>'+s.lines.join('')+'</div>').join('')+
-    '</div><div class="house">For this order</div></div>'+show.map((r,i)=>lane(r,plots[i],i)).join('')+'</div>';
+    '</div><div class="house">Sam gets</div></div>'+show.map((r,i)=>lane(r,plots[i],i)).join('')+'</div>';
 }
 
 /* ---------- Main view ---------- */
-el('probes').innerHTML=[['First look',['F']],['Second look',['owner','original','key','other']],['In the end, once everything has landed',['settledOwner','settledOther','settledOriginal']]]
-  .map(([t,ks])=>'<fieldset><legend>'+t+'</legend>'+ks.map(k=>'<label class="check"><input type="checkbox" id="'+k+'">'+labels[k].replace(/ in the end|, before the retry/,'')+'</label>').join('')+'</fieldset>').join('');
+el('probes').innerHTML=[['First look',['F']],['Second look',['owner','original','key','other']],['In the end',['settledOwner','settledOther','settledOriginal']]]
+  .map(([t,ks])=>'<fieldset><legend>'+t+'</legend>'+ks.map(k=>'<label class="check"><input type="checkbox" id="'+k+'">'+labels[k]+'</label>').join('')+'</fieldset>').join('');
 const inputs=()=>keys.filter(k=>el(k).checked);
 const chosen=()=>data.rows.filter(r=>r.cap===+el('cap').value&&r.mode===el('mode').value);
 const units=new Map();
@@ -490,7 +467,7 @@ function drawGroups(bins){
     }
     const n=[0,1,2].map(e=>bin.filter(r=>r.effects===e).length);
     const text=document.createElement('span');
-    text.textContent=mixed?'In doubt: '+n.map((c,e)=>c?c+' with '+seatWord[e]:'').filter(Boolean).join(', '):bin.length+' with '+seatWord[bin[0].effects];
+    text.textContent=mixed?n.map((c,e)=>c?c+' '+['none','one','two'][e]:'').filter(Boolean).join(', '):String(bin.length);
     node.append(grid,text);
     if(mixed)node.onclick=()=>{focus=i;index=0;render(false);el('stage').scrollIntoView({block:'start'})};
     box.append(node);
@@ -506,7 +483,6 @@ function drawGroups(bins){
 function render(reset=true){
   if(reset){index=0;focus=null}
   const cap=+el('cap').value,mode=el('mode').value,reply=el('reply').value,ks=inputs();
-  el('timing').hidden=mode!=='late';
   const rows=chosen().filter(r=>r.reply===reply),map=new Map();
   for(const r of rows){const id=JSON.stringify(ks.map(k=>r.obs[k]));if(!map.has(id))map.set(id,[]);map.get(id).push(r)}
   const bins=[...map.values()],pairs=[];
@@ -522,29 +498,21 @@ function render(reset=true){
   const brief=[...rows].sort((a,b)=>a.seq.length-b.seq.length);
   const show=[...(pair||[brief[0],brief.find(r=>r.effects!==brief[0].effects)||brief[1]||brief[0]])].sort((a,b)=>a.effects-b.effects);
   const counts=[0,1,2].map(n=>rows.filter(r=>r.effects===n).length);
-  const parts=counts.map((c,e)=>c?[c,e]:0).filter(Boolean);
-  const spread=parts.length===1?'All '+rows.length+' end with '+seatWord[parts[0][1]]+'.':list(parts.map(([c,e],i)=>c+(i?' with ':c===1?' ends with ':' end with ')+(i&&e===2?'two':i&&e===1&&parts[0][1]===0?'one':seatWord[e])))+'.';
-
   el('verdict').className='verdict'+(known?' known':'');
   Object.assign(el('verdict').dataset,{groups:bins.length,ambiguous,unresolved,total:rows.length});
-  el('result').textContent=known?'The app can tell how many seats Sam has':'The app can’t tell how many seats Sam has';
-  el('summary').textContent=(known?(ks.length?'These checks settle all ':'The reply alone settles all ')+rows.length+' histories. ':unresolved+' of '+rows.length+' histories are still in doubt. ')+spread;
+  el('result').textContent=known?'The app can tell':'The app can’t tell';
+  el('summary').textContent=known?'All '+rows.length+' histories settled':unresolved+' of '+rows.length+' histories in doubt';
   el('more').hidden=known||pairs.length<2;
   timeline(el('timeline'),show,ks);
 
   const differ=ks.filter(k=>show[0].obs[k]!==show[1].obs[k]),lands=show.some(r=>r.seq.indexOf('O')>r.seq.indexOf('Q')&&r.rows.some(x=>x[1]==='O'));
   el('explain').textContent=known
     ?(mode==='late'&&cap===2&&reply==='booked'&&ks.includes('original')&&ks.includes('settledOriginal')
-      ?'Start at one seat. Add one only if the first request’s booking appears after the second look. A booking seen only at the end could also have come before the retry.'
-      :differ.length?'These two differ on '+list(differ.map(k=>labels[k][0].toLowerCase()+labels[k].slice(1)))+'.':'Nothing else needs checking for this reply.')
-    :(ks.length?'The app gets the same answers in both histories. ':'The app hears the same reply in both histories. ')+(lands?'Only later does the first request arrive.':'The reply describes one request. It can’t show what the other one did.');
+      ?'One seat, plus one if the first request books after the second look.'
+      :differ.length?'':'The reply is enough.')
+    :lands?'Same answers. The first request lands later.':'Same answers. Different seats.';
 
   const stat=data.stats.find(s=>s.cap===cap&&s.mode===mode&&s.reply===reply);
-  el('groupsNote').textContent='Each square is one history that fits the reply.'+(ks.length?' Your checks sort them into '+bins.length+(bins.length===1?' group.':' groups.'):' Check something to sort them into groups.');
-  el('tip').textContent=known?'':stat.minimal.every(a=>a.some(k=>k.startsWith('settled')))
-    ?'No check before the app stops looking can settle this. Something has to confirm that nothing is still on its way.'
-    :'The app can settle this with what it can see at the second look.';
-  el('status').textContent='';
   drawGroups(bins);
   if(reset)configureRule({cap,mode,reply,probes:ks},ks,bins);
   save={audit:data.audit,selected:ks,ambiguous,unresolved,examples:show,minimalSets:stat.minimal,rows};
@@ -554,20 +522,20 @@ function render(reset=true){
 
 /* ---------- Guided steps, matching the paper ---------- */
 const steps=[
-  ['Predict','The retry says Booked. How many seats does Sam have?',['2','fresh','booked',[]]],
-  ['Look closer','Let the app check everything it can reach.',['2','fresh','booked',early]],
-  ['Change the contract','Reuse the key, but let the service delete it.',['2','late','booked',early]],
-  ['Break the repair','Count Sam’s seats at the end. Then let him order again.',['2','fresh','booked',['settledOwner','settledOther']],'challenge']];
-el('steps').innerHTML=steps.map((s,i)=>'<li><button data-step="'+i+'"><b><i>'+(i+1)+'</i>'+s[0]+'</b><span>'+s[1]+'</span></button></li>').join('');
+  ['Predict',['2','fresh','booked',[]]],
+  ['Look closer',['2','fresh','booked',early]],
+  ['Change the contract',['2','late','booked',early]],
+  ['Break the repair',['2','fresh','booked',['settledOwner','settledOther']],'challenge']];
+el('steps').innerHTML=steps.map((s,i)=>'<li><button data-step="'+i+'"><b><i>'+(i+1)+'</i>'+s[0]+'</b></button></li>').join('');
 el('steps').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  const s=steps[b.dataset.step];go(...s[2]);
-  if(s[3])el(s[3]).scrollIntoView({block:'start'});
+  const s=steps[b.dataset.step];go(...s[1]);
+  if(s[2]){openTab(s[2]);el('more-tests').scrollIntoView({block:'start'})}
 };
 function markStep(cap,mode,reply,ks){
   const now=[String(cap),mode,reply,ks.join()].join('|');
   document.querySelectorAll('[data-step]').forEach(b=>{
-    const s=steps[b.dataset.step][2];
+    const s=steps[b.dataset.step][1];
     if([s[0],s[1],s[2],s[3].join()].join('|')===now)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
   });
 }
@@ -576,11 +544,11 @@ function markStep(cap,mode,reply,ks){
 function configureRule(context,ks,bins){
   const groups=bins.map(bin=>({reading:Object.fromEntries(ks.map(k=>[k,bin[0].obs[k]])),possible:[...new Set(bin.map(r=>r.effects))].sort(),rows:bin.length}));
   const total=bins.flat().length;
-  const moments=[['First look',['F']],['Second look',['owner','original','key','other']],['In the end',['settledOwner','settledOther','settledOriginal']]];
-  const reads=row=>moments.map(([t,all])=>[t,all.filter(k=>ks.includes(k))]).filter(m=>m[1].length)
-    .map(([t,on])=>'<span class="reads">'+t+': '+on.map(k=>short[k][0].toLowerCase()+short[k].slice(1)+' <strong>'+say(k,row.obs[k])+'</strong>').join(', ').replace(/sam’s/g,'Sam’s')+'</span>').join('');
-  el('ruleRows').innerHTML=bins.map((b,i)=>'<label class="rule"><span><b>'+b.length+(b.length===1?' history':' histories')+'</b>'+(reads(b[0])||'<span class="reads">The reply and nothing else</span>')+'</span><select id="guess'+i+'" aria-label="Your answer"><option value="?">Don’t know</option><option value="0">No seat</option><option value="1">One seat</option><option value="2">Two seats</option></select></label>').join('');
-  const clear=()=>{el('score').textContent='No answers tested yet.'};
+  const when=k=>k==='F'?'first look':k.startsWith('settled')?'in the end':'second look';
+  const vary=ks.filter(k=>new Set(bins.map(b=>b[0].obs[k])).size>1); // a column that never changes says nothing
+  el('ruleHead').innerHTML='<tr><th>Count</th>'+vary.map(k=>'<th>'+short[k]+'<small>'+when(k)+'</small></th>').join('')+'<th>Answer</th></tr>';
+  el('ruleRows').innerHTML=bins.map((b,i)=>'<tr><td><b>'+b.length+'</b></td>'+vary.map(k=>'<td>'+say(k,b[0].obs[k])+'</td>').join('')+'<td><select id="guess'+i+'" aria-label="Your answer for '+b.length+' histories"><option value="?">Open</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option></select></td></tr>').join('');
+  const clear=()=>{el('score').textContent=''};
   clear();el('ruleRows').onchange=clear;
   function score(){
     let wrong=0,defer=0,maximum=0,example=null;
@@ -592,7 +560,7 @@ function configureRule(context,ks,bins){
       return {...g,answer};
     });
     const correct=total-defer-wrong;
-    el('score').textContent=correct+' right, '+wrong+' wrong, '+defer+' left open. A rule that is never wrong can answer '+maximum+' of '+total+'.'+(example?' Your rule fails on '+example.sequence+', which ends with '+seatWord[example.actual]+'.':'');
+    el('score').textContent=correct+' right, '+wrong+' wrong, '+defer+' open. Best possible: '+maximum+' of '+total+'.'+(example?' Fails on '+example.sequence+'.':'');
     return {context,decisions,total,maximum,correct,wrong,defer,example};
   }
   el('checkRule').onclick=score;
@@ -603,39 +571,34 @@ function configureRule(context,ks,bins){
 /* ---------- Library ---------- */
 const filled=(n,twice=2)=>n?'<span class="seats">'+Array.from({length:n},(_,i)=>seat(i+1===twice?'twice':'mine')).join('')+'<b>'+n+'</b></span>':'<span class="seats">'+seat('')+'<b>0</b></span>';
 const cells=(id,values)=>{const heads=[...el(id).closest('table').querySelectorAll('th')].map(h=>h.textContent);return values.map((v,i)=>'<td data-l="'+heads[i]+'">'+v+'</td>').join('')};
-const faultNames={before:'Before the booking',rollback:'After a rollback',after_commit:'After the booking, before replying',after_return:'After saving its reply'};
+const faultNames={before:'Before booking',rollback:'After rollback',after_commit:'After booking',after_return:'After saving the reply'};
 function transfer(){
   const cases=transferRows.filter(r=>r.cap===+el('bc').value&&+r.rival===+el('br').value&&+r.guard===+el('bg').value);
   el('boundaryRows').innerHTML=cases.map(r=>'<tr>'+cells('boundaryRows',[faultNames[r.fault],filled(r.initial),r.saved?'Saved':'Deleted',names[r.reply],filled(r.effects)])+'</tr>').join('');
   const r=cases.find(x=>x.fault==='after_commit');
-  el('interpret').textContent=r.guard?'The retry finds Sam’s order before it counts seats. It says Booked and adds nothing.'
-    :r.effects===2?'Every retry says Booked, but the third case booked twice. The booking was saved, then the error cleared the library’s record, so the retry ran again.'
-    :'In the third case the retry says Sold out, yet Sam already has the seat.';
+  el('interpret').textContent=r.guard?'The order check stops the duplicate.':r.effects===2?'Booked, then lost its record. The retry books again.':'Sold out, but Sam has the seat.';
   el('downloadBoundary').onclick=()=>download('retrylab-boundary.json',{powertools:'3.42.1',engines:data.audit.map(x=>[x.engine,x.version]),cases});
 }
-const crashNames={reply_lost:'Finished, reply lost',exception_after_commit:'Error after booking',kill_before_sql:'Killed before booking',kill_after_commit:'Killed after booking',kill_in_flight:'Killed, booking still on its way',pause_before_sql:'Paused before booking, resumed later'};
-const crashReplies={booked:'Booked',full:'Sold out',in_progress:'Already in progress'},records={COMPLETED:'Completed',INPROGRESS:'In progress'};
+const crashNames={reply_lost:'Finished, reply lost',exception_after_commit:'Error after booking',kill_before_sql:'Killed before booking',kill_after_commit:'Killed after booking',kill_in_flight:'Killed, booking in flight',pause_before_sql:'Paused, resumed later'};
+const crashReplies={booked:'Booked',full:'Sold out',in_progress:'In progress'},records={COMPLETED:'Completed',INPROGRESS:'In progress'};
 function crash(){
   const cases=crashData.rows.filter(r=>r.cap===+el('kc').value&&r.retry===el('kr').value&&+r.guard===+el('kg').value);
   const groups={};
   for(const r of cases)(groups[[r.reply,r.record,r.seen,r.original].join('|')]??=[]).push(r);
   const twins=Object.values(groups).find(g=>new Set(g.map(r=>r.effects)).size>1)||[];
   el('crashRows').innerHTML=cases.map(r=>'<tr class="'+(twins.includes(r)?'twin':'')+'">'+cells('crashRows',[crashNames[r.fault],crashReplies[r.reply],records[r.record]||r.record,filled(r.seen),filled(r.effects)])+'</tr>').join('');
-  const hidden=cases.filter(r=>r.reply==='full'&&r.effects),low=g=>list(g.map(r=>'“'+crashNames[r.fault]+'”'));
-  el('crashNote').textContent=twins.length?'The blue rows look the same to the app, but end with '+list(twins.map(r=>String(r.effects)))+(twins.at(-1).effects===1?' seat. ':' seats. ')+(twins[0].reply==='in_progress'?'The library refuses the retry, which prevents a second booking. It doesn’t say whether a seat exists.':'The first booking can land after the retry is confirmed.')
-    :hidden.length?'The retry says Sold out although Sam already has the seat: '+low(hidden)+'.'
-    :'Every case ends with one seat. The booking finds Sam’s order, so a late request adds nothing.';
+  el('crashNote').textContent=twins.length?'The blue rows look the same to the app.':cases.some(r=>r.reply==='full'&&r.effects)?'Sold out, but Sam has the seat.':'The order check stops every duplicate.';
   el('downloadCrash').onclick=()=>download('retrylab-crash.json',{versions:crashData.versions,repeats:crashData.repeats,cases});
 }
-el('crashScope').textContent='Each case ran '+crashData.repeats+' times on SQLite and on DuckDB with the same result. The library’s DynamoDB store ran on a local emulator (moto '+crashData.versions.moto+'). A helper process holds the booking that is still on its way. This shows what can happen, not how often.';
-const tabs=['crash','boundary'];
+el('crashScope').textContent='Powertools for AWS Lambda 3.42.1 on a local emulator. '+crashData.repeats+' runs each on SQLite and DuckDB, all identical.';
+const tabs=['rules','challenge','crash','boundary'];
 function openTab(name,move){
   for(const t of tabs){const on=t===name;el(t).hidden=!on;el('tab-'+t).setAttribute('aria-selected',on);el('tab-'+t).tabIndex=on?0:-1}
   if(move)el('tab-'+name).focus();
 }
 for(const t of tabs){
   el('tab-'+t).onclick=()=>openTab(t);
-  el('tab-'+t).onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key))openTab(tabs[1-tabs.indexOf(t)],true)};
+  el('tab-'+t).onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step)openTab(tabs.at((tabs.indexOf(t)+step)%tabs.length),true)};
 }
 
 /* ---------- Wiring ---------- */
@@ -644,9 +607,7 @@ el('cap').onchange=el('mode').onchange=()=>{menu();select([])};
 el('reply').onchange=()=>select([]);
 el('probes').onchange=()=>render();
 el('now').onclick=()=>select(early);
-el('finalOnly').onclick=()=>select(['settledOriginal']);
-el('bothTimes').onclick=()=>select(['original','settledOriginal']);
-el('solve').onclick=()=>{const s=save.minimalSets[0];select(s);el('status').textContent=s.length?'Fewest checks: '+list(s.map(k=>labels[k][0].toLowerCase()+labels[k].slice(1)))+'.':'The reply is enough. No checks needed.'};
+el('solve').onclick=()=>select(save.minimalSets[0]);
 el('more').onclick=()=>{index++;render(false)};
 el('reset').onclick=()=>go('2','fresh','booked',[]);
 el('export').onclick=()=>download('retrylab-case.json',save);
@@ -661,13 +622,13 @@ try{const t=localStorage.getItem('retrylab-theme');if(t)document.documentElement
 function open(){
   const hash=location.hash.slice(1),q=new URLSearchParams(hash);
   if(hash==='receipt')return go('2','late','booked',early);
-  if(tabs.includes(hash)){go('2','fresh','booked',[]);openTab(hash);return el('library').scrollIntoView()}
+  if(tabs.includes(hash)){go('2','fresh','booked',[]);openTab(hash);return el('more-tests').scrollIntoView()}
   if(q.has('retry')&&el('mode').querySelector('[value="'+CSS.escape(q.get('retry'))+'"]'))return go(q.get('seats')==='1'?'1':'2',q.get('retry'),q.get('reply'),(q.get('checks')||'').split('.').filter(k=>keys.includes(k)));
   go('2','fresh','booked',[]);
 }
 open();ready=true;addEventListener('hashchange',open);
 transfer();crash();
 timeline(el('challengeTimeline'),[...challengeRows].sort((a,b)=>a.effects-b.effects),[...early,'settledOwner','settledOther']);
-el('audit').textContent='1,930 histories replayed on '+list(data.audit.map(x=>x.engine+' '+x.version))+'.';
+el('audit').textContent='1,930 constructed histories on '+list(data.audit.map(x=>x.engine+' '+x.version))+'. Not failure rates.';
 </script>
 </html>

@@ -50,11 +50,11 @@ with sync_playwright() as p:
     assert page.locator("#timeline .see strong").count() == 5
     page.select_option("#guess0", "1")
     page.click("#checkRule")
-    assert "32 right, 5 wrong, 78 left open" in page.inner_text("#score"), (
+    assert "32 right, 5 wrong, 78 open" in page.inner_text("#score"), (
         page.inner_text("#score")
     )
     page.click("#bestRule")
-    assert "78 right, 0 wrong, 37 left open" in page.inner_text("#score")
+    assert "78 right, 0 wrong, 37 open" in page.inner_text("#score")
     with page.expect_download() as dl:
         page.click("#exportRule")
     assert json.loads(dl.value.path().read_text())["maximum"] == 78
@@ -97,21 +97,28 @@ with sync_playwright() as p:
                 with page.expect_download() as dl:
                     page.click("#downloadCrash")
                 assert json.loads(dl.value.path().read_text())["cases"] == want
-    assert "end with 1, 2 and 2 seats" in page.inner_text("#crashNote")
+    assert "look the same" in page.inner_text("#crashNote")
+    assert [
+        x.strip()
+        for x in page.locator("#crashRows .twin td:last-child b").all_text_contents()
+    ] == ["1", "2", "2"]
     assert page.locator("#crashRows .twin").count() == 3
     page.click("#reset")
     page.select_option("#mode", "late")
     page.click("#now")
     assert page.inner_text("#summary").startswith("57 of 167 ")
-    assert "57 histories" in page.locator("#ruleRows label").first.inner_text()
+    page.click("#tab-rules")
+    assert "57" in page.locator("#ruleRows tr").first.inner_text()
     page.select_option("#guess0", "1")
     page.click("#checkRule")
-    assert "52 right, 5 wrong, 110 left open" in page.inner_text("#score")
+    assert "52 right, 5 wrong, 110 open" in page.inner_text("#score")
     page.click("#bestRule")
-    assert "110 right, 0 wrong, 57 left open" in page.inner_text("#score")
-    page.click("#finalOnly")
+    assert "110 right, 0 wrong, 57 open" in page.inner_text("#score")
+    page.click("#reset")
+    page.select_option("#mode", "late")
+    page.check("#settledOriginal")
     assert "can’t tell" in page.inner_text("#result")
-    page.click("#bothTimes")
+    page.check("#original")
     assert "can tell" in page.inner_text("#result")
     # The address holds the case, so a link opens the same view.
     kept = page.inner_text("#summary"), page.inner_text("#timeline")
@@ -119,7 +126,7 @@ with sync_playwright() as p:
     page.go_back()
     assert (page.inner_text("#summary"), page.inner_text("#timeline")) == kept
     # The guided steps reach the four settings the paper describes.
-    for step, start in enumerate(["115 of 115 ", "37 of 115 ", "57 of 167 ", "These checks settle all 115 "]):
+    for step, start in enumerate(["115 of 115 ", "37 of 115 ", "57 of 167 ", "All 115 "]):
         page.click(f'[data-step="{step}"]')
         assert page.inner_text("#summary").startswith(start)
         assert page.get_attribute(f'[data-step="{step}"]', "aria-current") == "step"

@@ -50,10 +50,10 @@ The service saves a receipt under the request key in the same transaction as the
 | Receipt removed | No further delivery | Original arrives and books again |
 | Final count for the same instruction | **1** | **2** |
 
-1. Open the [example](https://ojusave.github.io/retrylab/#receipt). Two seats are left and the app **retries with the same key, deleted after it looks**. Five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
-2. Go to **Write the app’s rule**. Answer one seat for the group of 57 and choose **Test my rule** to see where it fails. Then choose **Show the safest rule**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
-3. Compare **At the end only** with **Second look and end**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
-4. Change the sentence to **retries with the same key, still saved**. All 167 successful retries now produce one booking. **Download histories** saves them as JSON.
+1. Open the [example](https://ojusave.github.io/retrylab/#receipt). Two seats are left and the app **retries, key deleted later**. Five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
+2. Under **Write a rule**, answer **One** for the group of 57 and choose **Test** to see where it fails. Then choose **Safest rule**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
+3. Tick only **First request booked** under **In the end**. Then also tick it under **Second look**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
+4. Change the sentence to **retries with the same key**. All 167 successful retries now produce one booking. **Download** saves them as JSON.
 5. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
 
 ## What the numbers mean
