@@ -53,8 +53,8 @@ The service saves a receipt under the request key in the same transaction as the
 1. Open the [example](https://ojusave.github.io/retrylab/#receipt). With two seats available and **Delete after inspection** selected, five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
 2. Open **Test a rule**. Predict one seat for that group. Inspect the first wrong answer, then choose **Show safest exact answers**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
 3. Compare **Final only** with **At inspection + final**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
-4. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
-5. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
+4. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
+5. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
 
 ## What the numbers mean
 
