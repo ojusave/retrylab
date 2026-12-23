@@ -14,6 +14,11 @@ assert len(cases) == 32 and cases == transfer["runs"]["DuckDB"]["rows"]
 template = template.replace(
     "__ADAPTER__", json.dumps(cases, separators=(",", ":")).replace("<", r"\u003c")
 )
+crash = json.loads((base / "results/crash.json").read_text())
+assert len(crash["rows"]) == 48
+template = template.replace(
+    "__CRASH__", json.dumps(crash, separators=(",", ":")).replace("<", r"\u003c")
+)
 data = json.loads((base / "results/replay.json").read_text())
 assert len(data["rows"]) == 1930
 assert {e["engine"] for e in data["audit"]} == {"DuckDB", "SQLite"}

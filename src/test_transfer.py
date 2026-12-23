@@ -50,3 +50,27 @@ class TransferTests(TestCase):
             {"correct": 273, "defer_seen": 118, "defer_unseen": 147},
         )
         self.assertEqual(scores["account_and_S"]["first_error"]["sequence"], "LRQT")
+
+    def test_late_deletion(self):
+        # R and an O before Q share K. After Q the receipt is gone and O can insert.
+        booked = wrong = 0
+        for seq in self.seq:
+            seats, k_saved = [], None
+            for e in seq:
+                if e == "Q":
+                    k_saved = None
+                elif e in "OR":
+                    if k_saved is None:
+                        k_saved = len(seats) < 2
+                        if k_saved:
+                            seats.append(e)
+                    if e == "R":
+                        reply = k_saved
+                elif e != "L" and len(seats) < 2:
+                    seats.append(e)
+            booked += reply
+            wrong += reply and "T" in seats
+        self.assertEqual(
+            self.report["late_deletion"],
+            {"successful": booked, "count_wrong": wrong, "attempt_wrong": 0},
+        )

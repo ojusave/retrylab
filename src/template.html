@@ -65,6 +65,16 @@ header a{white-space:nowrap}
 <div class="scroll"><table><thead><tr><th>First interruption</th><th>Sam’s rows before retry</th><th>First receipt</th><th>Retry reply</th><th>Sam’s final rows</th></tr></thead><tbody id="boundaryRows"></tbody></table></div>
 <p id="interpret" class="tip" aria-live="polite"></p>
 <small>Only the retry reply is visible to the caller here. The other columns come from local instrumentation. Both engines agreed on all 32 cases. The decorator ran locally with a single-worker memory store. No cloud service was invoked.</small></section></details>
+<details id="crash"><summary>Killed worker · Can the first write land after the retry is confirmed?</summary>
+<section class="p" style="margin:12px 0"><div class="kicker">Separate experiment &nbsp; / &nbsp; Powertools for AWS Lambda (Python) 3.42.1</div>
+<h2>What happens when the first worker dies?</h2><p>Each first call runs in its own process. The wrapper marks the request in progress, then the process is killed, paused or cut off. The retry uses the same key. It arrives before or after that in-progress record expires.</p>
+<nav><label>Capacity<select id="kc"><option value="2">Two seats</option><option value="1">One seat</option></select></label>
+<label>Retry arrives<select id="kr"><option value="after">After the record expires</option><option value="before">Before the record expires</option></select></label>
+<label>Booking rule<select id="kg"><option value="0">Insert if space remains</option><option value="1">Check intent first + unique intent</option></select></label>
+<button id="downloadCrash">Export six cases ↓</button></nav>
+<div class="scroll"><table><thead><tr><th>First call</th><th>Retry reply</th><th>Record at inspection</th><th>Sam’s seats at inspection</th><th>Sam’s final seats</th></tr></thead><tbody id="crashRows"></tbody></table></div>
+<p id="crashNote" class="tip" aria-live="polite"></p>
+<small id="crashScope"></small></section></details>
 <details id="challenge"><summary>Stress test · What if Sam has another unrelated booking?</summary>
 <section class="p" style="margin:12px 0"><h2>Two seats, fresh key, successful retry</h2>
 <p>The original model lets Sam have one known separate booking. Subtracting that booking from Sam’s final count recovers the number of effects. Now allow another booking, T, that the separate-booking check does not track.</p>
@@ -191,4 +201,21 @@ function transfer(){
 }
 for(const id of ['bc','br','bg'])el(id).onchange=transfer;
 transfer();
+const crashData=__CRASH__;
+const crashNames={reply_lost:'Finished, reply lost',exception_after_commit:'Exception after commit',kill_before_sql:'Killed before SQL',kill_after_commit:'Killed after commit',kill_in_flight:'Killed, write in flight',pause_before_sql:'Paused before SQL, resumed later'};
+const crashReplies={booked:'Booked',full:'Sold out',in_progress:'Already in progress'};
+function crash(){
+ const cases=crashData.rows.filter(r=>r.cap===+el('kc').value&&r.retry===el('kr').value&&+r.guard===+el('kg').value);
+ const evidence=r=>[r.reply,r.record,r.seen,r.original].join('|'),groups={};
+ for(const r of cases)(groups[evidence(r)]??=[]).push(r);
+ const mixed=Object.values(groups).find(g=>new Set(g.map(r=>r.effects)).size>1);
+ el('crashRows').innerHTML=cases.map(r=>'<tr class="'+(r.effects===2?'warn':mixed&&mixed.includes(r)?'safe':'')+'"><td>'+crashNames[r.fault]+'</td><td>'+crashReplies[r.reply]+'</td><td>'+r.record+'</td><td>'+r.seen+'</td><td><b>'+r.effects+'</b></td></tr>').join('');
+ const list=g=>g.map(r=>crashNames[r.fault]).join('; ');
+ const hidden=cases.filter(r=>r.reply==='full'&&r.effects);
+ el('crashNote').textContent=mixed?'These cases give the caller the same reply, record and seat count at inspection: '+list(mixed)+'. Their final counts are '+mixed.map(r=>r.effects).join(', ')+'.'+(mixed[0].reply==='in_progress'?' The wrapper refuses the retry, which prevents a duplicate here. The refusal does not say whether a seat will exist.':' The first write can land after the retry is confirmed.'):hidden.length?'The retry reports Sold out although Sam already has a seat: '+list(hidden)+'.':'Every case ends with one seat. The booking transaction finds Sam’s existing intent, so a late write adds nothing.';
+ el('downloadCrash').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({versions:crashData.versions,repeats:crashData.repeats,cases},null,2)],{type:'application/json'}));a.download='retrylab-crash.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+}
+el('crashScope').textContent='Recorded runs: '+crashData.repeats+' per case on each engine, all identical. The wrapper used its DynamoDB storage class with a local emulator (moto '+crashData.versions.moto+'). For a write in flight, a separate process holds the write and commits it after inspection. These cases show what can happen, not how often. No AWS service was used.';
+for(const id of ['kc','kr','kg'])el(id).onchange=crash;
+crash();
 </script></html>

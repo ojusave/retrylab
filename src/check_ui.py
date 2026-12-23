@@ -92,8 +92,29 @@ with sync_playwright() as p:
                 assert page.locator("#boundaryRows b").all_text_contents() == [
                     str(x["effects"]) for x in want
                 ]
+    page.click("#crash summary")
+    crash = json.loads((root / "results/crash.json").read_text())["rows"]
+    for c in ["1", "2"]:
+        for g in ["1", "0"]:
+            for r in ["before", "after"]:
+                for selector, val in zip(["#kc", "#kg", "#kr"], [c, g, r]):
+                    page.select_option(selector, val)
+                want = [
+                    x
+                    for x in crash
+                    if (x["cap"], x["guard"], x["retry"]) == (int(c), g == "1", r)
+                ]
+                assert len(want) == 6
+                assert page.locator("#crashRows b").all_text_contents() == [
+                    str(x["effects"]) for x in want
+                ]
+                with page.expect_download() as dl:
+                    page.click("#downloadCrash")
+                assert json.loads(dl.value.path().read_text())["cases"] == want
+    assert "final counts are 1, 2, 2" in page.inner_text("#crashNote")
+    page.click("#crash summary")
     page.click("#reset")
-    page.select_option("#mode","late")
+    page.select_option("#mode", "late")
     page.click("#now")
     assert "57 in ambiguous" in page.inner_text("#counts")
     page.click("#rules summary")

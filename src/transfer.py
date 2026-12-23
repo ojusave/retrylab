@@ -61,6 +61,21 @@ def predict(table, events):
     return results
 
 
+def late_deletion(events):
+    # Two repairs for a receipt deleted after Q, scored with T in every order.
+    rows = [r for r in events if r["reply"] == "booked"]
+    totals = Counter()
+    for r in rows:
+        o = r["obs"]
+        by_count = o["settledOwner"] - o["settledOther"]
+        by_attempt = 1 + o["settledOriginal"] - o["original"]
+        has_t = any(row[1] == "T" for row in r["rows"])
+        assert (by_count != r["effects"]) == has_t
+        totals["count_wrong"] += by_count != r["effects"]
+        totals["attempt_wrong"] += by_attempt != r["effects"]
+    return {"successful": len(rows), **totals}
+
+
 def main():
     base = json.loads((ROOT / "results/replay.json").read_text())
     train = [
@@ -74,15 +89,19 @@ def main():
     data = {}
     for engine in ("SQLite", "DuckDB"):
         with connect(engine) as (db, reader, version):
-            events = [execute(db, reader, engine, 2, "fresh", seq) for seq in sequences]
+            events = {
+                mode: [execute(db, reader, engine, 2, mode, seq) for seq in sequences]
+                for mode in ("fresh", "late")
+            }
             data[engine] = events
-            print(engine, version, len(events), flush=True)
+            print(engine, version, len(sequences), flush=True)
     assert data["SQLite"] == data["DuckDB"]
-    rows = data["SQLite"]
+    rows = data["SQLite"]["fresh"]
     result = {
         "orders": len(rows),
         "successful": sum(r["reply"] == "booked" for r in rows),
         "rules": predict(train, rows),
+        "late_deletion": late_deletion(data["SQLite"]["late"]),
     }
     print(json.dumps(result, indent=2))
     (ROOT / "local-transfer.json").write_text(json.dumps(result, indent=2) + "\n")

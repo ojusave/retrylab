@@ -53,7 +53,8 @@ The service saves a receipt under the request key in the same transaction as the
 1. Open the [example](https://ojusave.github.io/retrylab/#receipt). With two seats available and **Delete after inspection** selected, five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
 2. Open **Test a rule**. Predict one seat for that group. Inspect the first wrong answer, then choose **Show safest exact answers**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
 3. Compare **Final only** with **At inspection + final**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
-4. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
+4. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
+5. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
 
 ## What the numbers mean
 
@@ -123,10 +124,96 @@ python src/verify.py
 
 The verifier compares locally generated rows, digests and decisions with the [recorded results](results/), ignoring engine version labels. The recorded runs used SQLite 3.55.0 and DuckDB 2.0.1. Both engines use the same application code, so agreement is a consistency check.
 
-### Two ways to challenge the model
+### Five ways to challenge the model
 
-- [Another purchase](src/transfer.py). Insert a second unrelated purchase by Sam (T) into each original order. Across the 538 successful retries in 1,264 new orders, a rule based on the final account total minus the known separate purchase overcounts 163 times.
+- [Another purchase](src/transfer.py). Insert a second unrelated purchase by Sam (T) into each original order. Across the 538 successful retries in 1,264 new orders, a rule based on the final account total minus the known separate purchase overcounts 163 times. When the receipt is deleted after inspection, the same rule is wrong in 345 of 888 successful retries. Comparing the original attempt at inspection and after settlement stays correct.
 - [Separate storage](src/adapter.py). Run the Powertools for AWS Lambda Python decorator locally with an in-memory store and a separate SQL transaction. Compare four interruption points with and without an application-level uniqueness check. This tests the transaction boundary in a single-worker simulation. No AWS service or live payment system is involved.
+- [Killed worker](src/crash.py). Run the same decorator with its DynamoDB storage class against a local emulator. Kill or pause the first worker, then retry before or after its in-progress record expires. Each of the 96 cases was run 20 times with identical results.
+- [SpacetimeDB](src/spacetime.py). Save the request key in the same transaction as the booking on a real SpacetimeDB server, then lose replies, kill clients and the server, delay requests and send ten calls at once. Results are [below](#spacetimedb).
+- [PostgreSQL and MariaDB](src/servers.py). Repeat those faults where bookings can overlap, and ask PostgreSQL what became of a commit whose reply was lost. Results are [below](#postgresql-and-mariadb).
+
+#### Killed worker
+
+| Two seats, no intent check | Retry before the record expires | Retry after it expires |
+| --- | --- | --- |
+| Finished, reply lost | Booked, 1 seat | Booked, 1 seat |
+| Exception after commit | Booked, **2 seats** | Booked, **2 seats** |
+| Killed before SQL | In progress, 0 seats | Booked, 1 seat |
+| Killed after commit | In progress, 1 seat | Booked, **2 seats** |
+| Killed, write in flight | In progress, 0 then 1 | Booked, 1 then **2 seats** |
+| Paused before SQL | In progress, 0 then 1 | Booked, 1 then **2 seats** |
+
+With a unique intent and a lookup inside the booking transaction, no case ends with two seats. These runs show what can happen, not how often.
+
+The recorded results are checked by `src/test_crash.py`. To record them again on Linux (about seven minutes on two cores):
+
+```sh
+python -m pip install -r requirements-crash.txt
+python src/crash.py --repeats 20 --out results/crash.json
+```
+
+#### SpacetimeDB
+
+Every call here is one server transaction, so the saved key can never disagree with the booking. It still protects Sam only while it exists. There are seven interruptions, two capacities and 20 runs of each, which gives 280 runs per rule.
+
+| What the booking transaction checks | Runs that ended with two seats |
+| --- | ---: |
+| Nothing | 120 of 280 |
+| A request key kept for 500 ms | 100 of 280 |
+| A request key kept for 60 s | 0 of 280 |
+| Whether Sam's order already has a seat | 0 of 280 |
+
+If the call also charges a card through another service, the card was charged twice in all 40 runs, and once in all 40 when that service checked the order too.
+
+Calls used the default setting, which waits until the booking is durable before replying. Killing the server right after that reply lost nothing in 200 runs. With `confirmed=false` the server may reply earlier, as [its documentation](https://spacetimedb.com/docs/http/database/) says, and a few of 200 bookings it had confirmed were lost. Exact counts are in [the results](results/spacetimedb.json).
+
+`src/test_spacetime.py` checks the recorded results without a server. To record them again on Linux:
+
+```sh
+sh src/spacetime_module/build_server.sh "$HOME/stdb"
+(cd src/spacetime_module && cargo build --release --target wasm32-unknown-unknown)
+python src/spacetime.py --repeats 20 --out results/spacetimedb.json \
+  --server "$HOME/stdb/spacetimedb/target/debug/spacetimedb-standalone" \
+  --module src/spacetime_module/target/wasm32-unknown-unknown/release/retry_test.wasm
+```
+
+The server is SpacetimeDB 2.19.1, built from source in debug mode. The JavaScript engine is replaced by a stub because this WebAssembly module never uses it. Calls go over its HTTP API. The official release, the client SDKs and multi-server setups were not tested.
+
+#### PostgreSQL and MariaDB
+
+With one retry at a time, both databases behave like SpacetimeDB. The difference shows when ten calls for the same order arrive together at the default isolation level. The table counts runs where one order got more than one seat.
+
+| What the booking transaction does | PostgreSQL 16.16 | MariaDB 10.11.14 |
+| --- | ---: | ---: |
+| Nothing | 382 of 400 | 300 of 400 |
+| Looks for the order, then inserts | 386 of 400 | 224 of 400 |
+| The same, at serializable isolation, retrying aborted calls | 0 of 400 | 0 of 400 |
+| Looks for the order, with a unique order ID | 0 of 400 | 0 of 400 |
+| The same, after locking the show’s row | 0 of 400 | 0 of 400 |
+
+A unique order ID stops every duplicate. It does not stop every wrong reply. With one seat left, 22 of 200 PostgreSQL runs told a caller the show was full although the order already held that seat. Locking the show’s row first removed that.
+
+**Asking PostgreSQL.** A client that saved its transaction ID can call `pg_xact_status` after a lost commit reply. Each case ran 20 times with the same result.
+
+| What happened | First answer | Later answer | Booking exists |
+| --- | --- | --- | --- |
+| Server killed after the commit | committed | committed | Yes |
+| Commit still on its way | in progress | committed | Yes, later |
+| Server killed before the commit, after another customer’s commit | aborted | aborted | No |
+| Server killed before the commit | error, ID is in the future | **committed** | **No** |
+
+In the last row the server had not saved the ID to disk. After recovery it gave the same ID to another customer, so the answer is about that customer’s transaction. This is a [known gap](https://www.postgresql.org/message-id/CAMsr+YHPZetkB0OeBsBu76+Km=Mb4SEbP1=-jJ6fF9MGSYn8mw@mail.gmail.com), also [reproduced by Chris van Eijk](https://now-next.nl/en/insights/postgresql-server-closed-the-connection-unexpectedly/).
+
+`src/test_servers.py` checks the recorded results without a server. To record them again on Linux with both servers installed:
+
+```sh
+python -m pip install -r requirements-servers.txt
+python src/servers.py --repeats 20 --out results/servers.json
+```
+
+### Evidence totals
+
+`python src/evidence.py` prints the totals behind the comparison of single checks.
 
 ### Rebuild and test the browser demo
 
@@ -138,4 +225,4 @@ python -m playwright install chromium
 python src/check_ui.py
 ```
 
-Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the same-key example, rule scoring, JSON exports, storage settings and mobile layout.
+Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the same-key example, rule scoring, JSON exports, storage settings, killed-worker cases and mobile layout.

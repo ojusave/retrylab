@@ -1,0 +1,908 @@
+{
+  "version": "spacetimedb spacetimedb tool version 2.19.1; spacetimedb-lib version 2.19.1;",
+  "repeats": 20,
+  "booking": [
+    {
+      "fault": "reply lost",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "reply lost",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed before sending",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed after commit",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client killed, request arrives late",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "client paused, request arrives late",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "full",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 2,
+          "booked_by": [
+            "first",
+            "retry"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after commit",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "booked_by": [
+            "first"
+          ],
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "none",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "mixed",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "none",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "mixed",
+          "seats": 2,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "key 500 ms",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "key 500 ms",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "key 60 s",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "key 60 s",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "intent",
+      "cap": 1,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "ten calls at once",
+      "design": "intent",
+      "cap": 2,
+      "seen": [
+        {
+          "reply": "booked",
+          "seats": 1,
+          "runs": 20
+        }
+      ]
+    }
+  ],
+  "payment": [
+    {
+      "fault": "server killed after charge",
+      "bank_checks_order": false,
+      "seen": [
+        {
+          "reply": "200 \"booked\"",
+          "seats": 1,
+          "charges": 2,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "server killed after charge",
+      "bank_checks_order": true,
+      "seen": [
+        {
+          "reply": "200 \"booked\"",
+          "seats": 1,
+          "charges": 1,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "second call during charge",
+      "bank_checks_order": false,
+      "seen": [
+        {
+          "reply": "200 \"booked\"",
+          "seats": 1,
+          "charges": 2,
+          "runs": 20
+        }
+      ]
+    },
+    {
+      "fault": "second call during charge",
+      "bank_checks_order": true,
+      "seen": [
+        {
+          "reply": "200 \"booked\"",
+          "seats": 1,
+          "charges": 1,
+          "runs": 20
+        }
+      ]
+    }
+  ],
+  "crash_inside_call": [
+    {
+      "status": 530,
+      "seats": 0,
+      "runs": 20
+    }
+  ],
+  "killed_after_yes_confirmed_true": [
+    {
+      "status": 200,
+      "seats": 1,
+      "runs": 200
+    }
+  ],
+  "killed_after_yes_confirmed_false": [
+    {
+      "status": 200,
+      "seats": 0,
+      "runs": 3
+    },
+    {
+      "status": 200,
+      "seats": 1,
+      "runs": 197
+    }
+  ]
+}

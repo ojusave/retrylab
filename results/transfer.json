@@ -31,5 +31,10 @@
       },
       "first_error": null
     }
+  },
+  "late_deletion": {
+    "successful": 888,
+    "count_wrong": 345,
+    "attempt_wrong": 0
   }
 }
