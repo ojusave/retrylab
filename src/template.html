@@ -46,9 +46,7 @@ h2{font-size:32px;line-height:1.15;letter-spacing:-.04em}
 h3{font-size:16px;line-height:1.4;letter-spacing:-.01em}
 a{color:inherit;text-decoration-color:var(--edge);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
-code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
-.lead{color:var(--soft);font-size:20px;line-height:1.5;letter-spacing:-.01em;max-width:62ch}
-.soft{color:var(--soft)}
+code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
 .note{color:var(--faint);font-size:13px;line-height:1.55;max-width:80ch}
 
 /* The frame: one column, hairlines between everything */
@@ -57,10 +55,92 @@ code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
 .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px;height:64px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.02em}
 .brand svg{width:22px;height:22px}
-.head nav{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--soft)}
-.head nav a{text-decoration:none}.head nav a:hover{color:var(--ink)}
-.intro{padding-block:40px 32px}
-.intro .lead{margin-top:12px;max-width:none}
+.head a{text-decoration:none}
+.main-nav{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--fill)}
+.main-nav a{padding:6px 16px;border-radius:6px;font-size:14px;font-weight:500;color:var(--soft)}
+.main-nav a:hover{color:var(--ink)}
+.main-nav a[aria-current]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent)}
+.side{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--soft)}.side a:hover{color:var(--ink)}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Story */
+.slide{padding:44px 40px 8px;text-align:center;min-height:540px}
+.slide h1{margin-bottom:36px}
+.pager{display:flex;justify-content:space-between;padding:20px 40px 36px;border-bottom:1px solid var(--line)}
+.pager button{min-width:120px;font-size:16px;padding:12px 24px}
+.pager button[disabled]{visibility:hidden}
+.phone{position:relative;width:190px;height:270px;border:2px solid var(--ink);border-radius:30px;background:var(--surface);flex:none}
+.phone:before{content:"";position:absolute;top:11px;left:50%;width:46px;height:4px;margin-left:-23px;border-radius:4px;background:var(--edge)}
+.face{position:absolute;inset:26px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:20px;letter-spacing:-.02em;font-weight:600}
+.tick{width:72px;height:72px;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tick circle{fill:var(--ink);stroke:none}.tick path{stroke:var(--bg)}
+.tap{background:var(--ink);color:var(--bg);border-radius:9px;padding:10px 18px;font-size:16px;font-weight:500}
+.dash{display:grid;place-items:center;width:58px;height:58px;border:3px dashed var(--edge);border-radius:50%;font-style:normal;font-size:26px;color:var(--faint)}
+.spin{width:46px;height:46px;border:4px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hall{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:24px;letter-spacing:-.03em}
+.hall b{font-weight:600}.hall b.twice{color:var(--red)}
+.big{display:flex;gap:10px}.big .chair{width:86px;height:86px;margin:0}
+.big .chair path{stroke-width:1.100;transition:fill .3s,stroke .3s}
+.scene{display:grid;grid-template-columns:190px minmax(0,1fr) 200px;align-items:center;gap:28px;max-width:940px;margin:auto}
+.roads{display:grid;gap:64px}
+.road{overflow:hidden;position:relative;height:44px;padding-right:44px}
+.road:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--edge)}
+.ball{position:relative;display:block;width:100%;height:44px;transition:transform .8s cubic-bezier(.4,.1,.3,1),opacity .2s;font-size:0}
+.ball:before{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:18px;font-weight:600;transition:background .3s}
+.one .ball:before{content:"1"}.two .ball:before{content:"2"}
+.one .ball{transform:translateX(46%)}.two .ball{opacity:0}
+.scene .face,.scene .hall>b{display:none}
+.scene[data-phase="0"] .f-idle,.scene:is([data-phase="1"],[data-phase="3"]) .f-wait,.scene[data-phase="2"] .f-none,.scene:is([data-phase="4"],[data-phase="5"]) .f-ok{display:flex}
+.scene[data-phase="0"] .one .ball{transform:none;opacity:0}
+.scene:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .one .ball:before{background:var(--faint)}
+.scene:is([data-phase="3"],[data-phase="4"],[data-phase="5"]) .two .ball{transform:translateX(100%);opacity:1}
+.scene[data-phase="5"] .one .ball{transform:translateX(100%)}
+.scene[data-phase="5"] .one .ball:before{background:var(--red)}
+.scene:is([data-phase="4"],[data-phase="5"]) .s1 path{fill:var(--ink);stroke:var(--ink)}
+.scene[data-phase="5"] .s2 path{fill:var(--red);stroke:var(--red)}
+.scene:is([data-phase="0"],[data-phase="1"],[data-phase="2"],[data-phase="3"]) .n0,.scene[data-phase="4"] .n1,.scene[data-phase="5"] .n2{display:block}
+.n0{color:var(--faint)}.n2{color:var(--red)}
+.beats{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:34px}
+.beats button:not(.icon){border-radius:99px}
+.beats button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.twins{display:grid;grid-template-columns:220px 70px 220px;justify-content:center;justify-items:center;align-items:center;gap:22px 24px}
+.twins .phone{width:170px;height:190px}
+.twins h2{color:var(--soft);font-weight:500;font-size:16px;letter-spacing:-.01em}
+.sign{font-size:54px;font-weight:500;line-height:1;color:var(--faint)}.sign.no{color:var(--red)}.sign s{position:relative;text-decoration:none}.sign s:after{content:"";position:absolute;left:50%;top:14%;height:80%;border-left:4px solid;transform:rotate(24deg)}
+.proof{display:grid;grid-template-columns:250px minmax(0,560px);gap:56px;justify-content:center;align-items:center;text-align:left}
+.phone.list{width:250px;height:auto;padding:30px 12px 14px;display:grid;gap:2px}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px;min-height:44px;font-size:15px;border-radius:8px;cursor:pointer}
+.ask:hover{background:var(--fill)}
+.ask input{appearance:none;flex:none;width:38px;height:22px;margin:0;border-radius:99px;background:var(--edge);position:relative;cursor:pointer;transition:background .15s}
+.ask input:after{content:"";position:absolute;inset:3px auto 3px 3px;width:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.ask input:checked{background:var(--blue)}.ask input:checked:after{transform:translateX(16px)}
+.piles{display:grid;gap:28px}
+.pile h2{font-size:18px;font-weight:500;letter-spacing:-.01em;margin-bottom:12px}.pile h2 b{font-size:32px;letter-spacing:-.04em;margin-right:4px}
+.pile .units{max-width:none;min-height:56px;gap:4px}.pile .u{width:16px;height:16px;border-radius:3px}
+.doubt h2 b{color:var(--red)}.doubt .u{background:var(--red-bg);border:1.5px solid var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:22px;padding:26px 14px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;text-align:center}
+.card:hover{border-color:var(--edge)}.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card>b{font-weight:600;font-size:18px;letter-spacing:-.02em;min-height:2.6em;display:grid;place-items:center;line-height:1.25}
+.card .big .chair{width:62px;height:62px}
+.tags{display:flex;gap:10px}.tags i{width:62px;padding:4px 0;border:1.5px solid var(--ink);border-radius:6px;font-style:normal;font-size:13px;font-weight:500}.tags .gone{border-style:dashed;border-color:var(--edge);color:var(--faint);text-decoration:line-through}
+.card span{font-size:16px;font-weight:500;display:flex;align-items:center;gap:7px}
+.card.bad span{color:var(--red)}
+.mark{width:26px;height:26px;fill:none;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.mark circle{fill:var(--ink)}.mark path{stroke:var(--bg)}.bad .mark circle{fill:var(--red)}
+.card:not(.bad){border-color:var(--ink)}
+
+/* Dials: every choice is visible */
+.dials{display:flex;flex-wrap:wrap;gap:16px 28px}
+.seg{min-width:0;max-width:100%}.seg legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
+fieldset.seg+fieldset.seg{margin:0}
+.seg>div{width:max-content;max-width:100%;display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:9px;background:var(--fill)}
+.seg label{position:relative;padding:7px 14px;border-radius:6px;font-size:14px;font-weight:500;color:var(--soft);cursor:pointer}
+.seg label:hover{color:var(--ink)}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent)}
+.seg label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:1px}
+.cell>h2{font-size:24px;margin-bottom:18px}
 
 /* Controls */
 button,select{font:500 14px/20px Geist,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-color:color-mix(in srgb,var(--ink) 14%,transparent);border-radius:6px;padding:9px 14px;cursor:pointer}
@@ -72,10 +152,6 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 .icon{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%}
 .icon svg{width:16px;height:16px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.sentence{display:flex;flex-wrap:wrap;align-items:center;gap:10px 9px;font-size:18px;letter-spacing:-.015em;color:var(--soft)}
-.sentence label{display:contents}
-.sentence select{font-size:16px;letter-spacing:-.01em;padding-block:7px;color:var(--ink)}
-.sentence .row{margin-left:auto}
 
 /* Guided steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);list-style:none}
@@ -91,7 +167,7 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 .steps button[aria-current=step]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink)}
 
 /* Verdict */
-.verdict{margin:22px 0 20px}
+.verdict{margin:26px 0 20px}
 .verdict h2{display:flex;align-items:center;gap:14px}
 .verdict h2:before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--red)}
 .verdict.known h2:before{background:var(--ink)}
@@ -113,6 +189,11 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 .see b{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em}
 .see span{display:block;color:color-mix(in srgb,var(--blue) 82%,var(--ink))}
 .see strong{font-weight:600;color:var(--ink)}
+.pick{display:flex;align-items:center;gap:7px;height:24px;cursor:pointer;white-space:nowrap}
+.pick input{appearance:none;flex:none;width:15px;height:15px;margin:0;border:1px solid var(--blue-line);border-radius:4px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.pick input:checked{background:var(--blue);border-color:var(--blue)}
+.pick input:checked:after{content:"";width:8px;height:4px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.pick:hover input{border-color:var(--blue)}
 .see .diff{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:0 6px;line-height:18px;white-space:nowrap}
 .guide{position:absolute;inset:0 auto 0 calc(var(--x)*1%);border-left:1px dashed var(--edge)}
 .strip .guide{border-left:1px solid var(--blue-line)}
@@ -140,27 +221,9 @@ select{appearance:none;padding-right:34px;max-width:100%;text-overflow:ellipsis;
 .chair.mine path{fill:var(--ink);stroke:var(--ink)}
 .chair.twice path{fill:var(--red);stroke:var(--red)}
 .chair.taken path{fill:var(--edge);stroke:var(--edge)}
-.under{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 32px;margin-top:18px}.under .why{margin:8px 0 0}.under .row{flex:none}
-.why{margin-top:16px;font-size:16px;max-width:76ch;text-wrap:pretty}
+.under{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 32px;margin-top:18px}.under .row{flex:none}
 
-/* Checks and the histories they leave */
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--line)}
-.split>div{padding:36px 40px}
-.split>div+div{border-left:1px solid var(--line)}
-.split h3{font-size:20px;letter-spacing:-.025em}
-.split h3{margin-bottom:18px}
-fieldset+fieldset{margin-top:18px}
-legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
-.check{display:flex;align-items:center;gap:11px;min-height:36px;margin:0 -10px;padding:0 10px;border-radius:6px;cursor:pointer}
-.check:hover{background:var(--fill)}
-.check input{appearance:none;flex:none;width:17px;height:17px;margin:0;border:1px solid var(--edge);border-radius:4px;background:var(--surface);cursor:pointer;display:grid;place-items:center}
-.check input:checked{background:var(--blue);border-color:var(--blue)}
-.check input:checked:after{content:"";width:9px;height:5px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.check:has(:checked){font-weight:500}
-.split .row{margin-top:22px}
-
-
-
+/* The cases a set of checks leaves */
 .groups{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 .group{all:unset;box-sizing:border-box;display:block;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px 10px;font-size:13px;line-height:1.4;color:var(--soft)}
 .group.mixed{border-color:var(--red-line);cursor:pointer;color:var(--ink)}
@@ -189,8 +252,8 @@ legend{padding:0 0 6px;font-size:13px;color:var(--faint)}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:500;border-color:var(--ink)}
 .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
-.view{padding-top:26px}.view h2{font-size:24px;margin-bottom:18px}.view .sentence{margin:0 0 18px;font-size:16px}.view .note{margin-top:14px}
-.scroll,.wide{overflow-x:auto}
+.view{padding-top:26px}.view h2{font-size:24px;margin-bottom:18px}.view .dials{margin-bottom:22px}.view .note{margin-top:14px}
+.wide{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-weight:500;color:var(--faint);font-size:13px;white-space:nowrap}
 th,td{text-align:left;padding:12px 20px;border-bottom:1px solid var(--line)}
@@ -200,40 +263,37 @@ td .chair{width:20px;height:20px;margin:0}
 td b{font-weight:600;margin-left:6px}
 tr.twin td{background:var(--blue-bg)}
 tr.twin td:first-child{box-shadow:inset 3px 0 var(--blue)}
-.view .why{font-size:15px}
-.help summary{cursor:pointer;font-weight:500}.help ul{margin:14px 0 0;padding-left:18px;color:var(--soft);max-width:80ch}.help li+li{margin-top:6px}
 footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:1240px){.tl{--name:104px;--house:128px}}
 @media(max-width:1000px){
-  .cell,.split>div{padding-inline:24px}.head,footer{padding-inline:24px}
-  .steps{grid-template-columns:1fr 1fr}
-  .steps li:nth-child(3){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}
-  .steps li:nth-child(odd) button{padding-left:24px}
-  .split{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:1px solid var(--line)}
+  .cell{padding-inline:24px}.slide,.pager{padding-inline:24px}.head,footer{padding-inline:24px}
+  .steps li button,.steps li:first-child button{padding-inline:14px}
+  .scene{grid-template-columns:150px minmax(0,1fr) 150px;gap:18px}.scene .phone{width:150px;height:220px}.scene .big .chair{width:66px;height:66px}
+  .cards{grid-template-columns:1fr 1fr}.card>b{min-height:0}
+  .proof{gap:28px;grid-template-columns:230px minmax(0,1fr)}.phone.list{width:230px}
 }
 @media(max-width:760px){
-  .cell,.split>div{padding:28px 16px}.head,footer{padding-inline:16px}
+  .cell{padding:28px 16px}.head,footer{padding-inline:16px}
   .frame{border-inline:0}
-  .intro{padding-block:36px 32px}
-  .lead{font-size:17px}h2{font-size:26px}
+  h2{font-size:26px}
   button,select{font-size:16px;padding-block:11px}
-  .sentence{font-size:17px}.sentence .row{margin:6px 0 0}
-  .sentence select{padding-block:9px}
-  .steps button,.steps li:nth-child(odd) button{padding:14px 16px 16px}
+  .head{height:auto;flex-wrap:wrap;padding-block:12px;gap:12px}.main-nav{order:3;width:100%}.main-nav a{flex:1;text-align:center;padding-block:9px}
+  .steps button,.steps li:first-child button{padding:12px 6px 11px;text-align:center;align-items:center}.steps b{font-size:13px}.steps b i{display:block;margin:0 0 2px}
+  .slide{padding:28px 16px 0;min-height:0}.slide h1{font-size:30px;margin-bottom:26px}
+  .pager{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);margin-top:20px;padding:12px 16px}
+  .scene{grid-template-columns:116px minmax(0,1fr) 92px;gap:8px}.scene .phone{width:116px;height:180px;border-radius:22px}
+  .scene .face{gap:10px;font-size:16px;inset:22px 6px 8px}.scene .tick{width:52px;height:52px}.scene .tap{font-size:14px;padding:8px 12px}.scene .dash{width:44px;height:44px}
+  .scene .big{gap:4px}.scene .big .chair{width:44px;height:44px}.scene .hall{font-size:19px}
+  .road,.ball,.ball:before{height:34px}.ball:before{width:34px;font-size:15px}.road{padding-right:34px}.roads{gap:44px}
+  .twins h2{font-size:16px}.twins{grid-template-columns:1fr 34px 1fr;gap:18px 6px}.twins .phone{width:128px;height:150px;border-radius:24px}.twins .tick{width:52px;height:52px}.twins .big .chair{width:56px;height:56px}.twins .hall{font-size:20px}.sign{font-size:38px}
+  .proof{grid-template-columns:1fr;gap:20px;justify-items:center}.phone.list{width:100%;max-width:300px;padding:24px 10px 8px;border-radius:24px}.ask{min-height:40px}
+  .piles{width:100%;grid-template-columns:1fr 1fr;gap:16px}.pile h2{font-size:16px;margin-bottom:8px}.pile h2 b{font-size:26px}.pile .units{gap:3px;min-height:30px}.pile .u{width:11px;height:11px;border-radius:2px}
+  .cards{gap:10px}.card{padding:18px 8px 16px;gap:14px}.card>b{font-size:16px}.card .big,.tags{gap:4px}.card .big .chair{width:46px;height:46px}.tags i{width:56px;font-size:12px}.card span{font-size:14px}
+  .seg label{padding:9px 12px;font-size:15px}
   .under{display:block}.under .row{margin-top:16px}
   .check{min-height:44px}
-  .scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .scroll table,.scroll tbody{display:block}
-  .scroll tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px;border-bottom:1px solid var(--line)}
-  .scroll tr:last-child{border-bottom:0}
-  .scroll td{border:0;padding:0}
-  .scroll td:first-child{grid-column:1/-1;font-weight:600}
-  .scroll td:before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--faint)}
-  .scroll td:first-child:before{display:none}
-  .scroll tr.twin{background:var(--blue-bg);box-shadow:inset 3px 0 var(--blue)}
-  .scroll tr.twin td{background:none;box-shadow:none}
-  .wide th,.wide td{padding:8px 5px;font-size:14px}.wide th{white-space:normal;font-size:12px;line-height:1.3;vertical-align:bottom}.wide th small{font-size:11px}.wide th:first-child,.wide td:first-child{padding-left:12px}.wide td:last-child,.wide th:last-child{width:92px!important;padding-right:10px}#ruleRows select{width:82px;font-size:16px;padding:8px 22px 8px 10px;background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%}
+  .wide th,.wide td{padding:8px 5px;font-size:14px}.wide th{white-space:normal;font-size:12px;line-height:1.3;vertical-align:bottom}.wide th small{font-size:11px}.wide th:first-child,.wide td:first-child{padding-left:12px}#rules .wide td:last-child,#rules .wide th:last-child{width:92px!important;padding-right:10px}#page-tests td .chair{width:17px;height:17px}#page-tests .wide td{padding-block:12px}#ruleRows select{width:82px;font-size:16px;padding:8px 22px 8px 10px;background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%}
   .tabs{gap:14px}.tabs button{font-size:14px}
 }
 @media(max-width:1080px){
@@ -247,6 +307,8 @@ footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-c
   .lane .house{grid-row:3;justify-content:flex-start;border-left:0;border-top:1px solid var(--line);padding:14px}
   .lane+.lane .name,.lane+.lane .track,.lane+.lane .house{border-left:1px solid var(--line)}
   .strip .track{grid-row:2;grid-column:1/-1;z-index:1;pointer-events:none}
+  .strip .see{pointer-events:auto}
+  .pick{height:30px;font-size:14px}
   .strip .track .see{top:calc(var(--y)*1px);left:0;width:100%;padding:6px 14px;background:var(--blue-bg);border-block:1px solid var(--blue-line);height:calc(var(--sh)*1px);display:flex;flex-direction:column}
   .strip .after{display:none}
   .wire{left:20px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px solid var(--edge)}
@@ -255,85 +317,97 @@ footer{padding:24px 40px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-c
   .say.up,.say.down{left:38px;top:calc(var(--y)*1px);bottom:auto;transform:translateY(-50%);width:auto;right:8px;margin:0;text-align:left;font-size:13px}
   .tight .say{width:auto;margin:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ball,.big .chair path,.ask input,.ask input:after{transition:none}.spin{animation:none}}
 </style>
 
 <div class="frame">
 <header class="head">
-  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h12a2 2 0 0 1 2 2v5h-2a2 2 0 0 0-2 2v2H8v-2a2 2 0 0 0-2-2H4V5a2 2 0 0 1 2-2z"/><path d="M2 11.5h3.5a1 1 0 0 1 1 1V15.500h11v-3a1 1 0 0 1 1-1H22V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>RetryLab</div>
-  <nav aria-label="Site"><a href="https://github.com/ojusave/retrylab">GitHub</a>
-  <button class="icon" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></nav>
+  <a class="brand" href="#story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h12a2 2 0 0 1 2 2v5h-2a2 2 0 0 0-2 2v2H8v-2a2 2 0 0 0-2-2H4V5a2 2 0 0 1 2-2z"/><path d="M2 11.500h3.500a1 1 0 0 1 1 1V15.500h11v-3a1 1 0 0 1 1-1H22V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>RetryLab</a>
+  <nav class="main-nav" aria-label="Pages"><a href="#story">Story</a><a href="#explore">Explore</a><a href="#tests">Real tests</a></nav>
+  <div class="side"><a href="https://github.com/ojusave/retrylab">GitHub</a>
+  <button class="icon" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
 </header>
 
 <main>
-<section class="cell intro">
-  <h1>Did Sam book exactly one seat?</h1>
-  <p class="lead">The retry says Booked. The first request may still arrive.</p>
-</section>
+<div class="page" id="page-story">
+  <ol class="steps" id="steps"></ol>
+  <section class="slide" id="slide-0">
+    <h1>How many seats did Sam book?</h1>
+    <div class="scene" id="scene" data-phase="5">
+      <div class="phone"><div class="face f-idle"><span class="tap">Book seat</span></div><div class="face f-wait"><i class="spin"></i><b>Booking</b></div><div class="face f-none"><i class="dash">?</i><b>No answer</b><span class="tap">Try again</span></div><div class="face f-ok"><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg><b>Booked</b></div></div>
+      <div class="roads"><div class="road one"><span class="ball">1</span></div><div class="road two"><span class="ball">2</span></div></div>
+      <div class="hall"><div class="big"><svg class="chair s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg><svg class="chair s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg></div><b class="n0">0 seats</b><b class="n1">1 seat</b><b class="n2">2 seats</b></div>
+    </div>
+    <div class="beats" id="beats"><button data-to="1">Book</button><button data-to="2">No answer</button><button data-to="4">Try again</button><button data-to="5">First request lands late</button><button id="replay" class="icon" aria-label="Play again"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.600-3.700"/><path d="M2.800 2.200v2.600h2.600"/></svg></button></div>
+    <p class="hide" id="beatText" aria-live="polite"></p>
+  </section>
 
-<ol class="steps" id="steps"></ol>
+  <section class="slide" id="slide-1" hidden>
+    <h1>Same screen. Different seats.</h1>
+    <div class="twins">
+      <h2>First request lost</h2><i></i><h2>First request late</h2>
+      <div class="phone done" role="img" aria-label="The app says Booked"><div class="face"><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg><b>Booked</b></div></div><b class="sign" aria-label="same as">=</b><div class="phone done" role="img" aria-label="The app says Booked"><div class="face"><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg><b>Booked</b></div></div>
+      <div class="hall"><div class="big"><svg class="chair mine" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg><svg class="chair " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg></div><b class="">1 seat</b></div><b class="sign no" aria-label="not the same as"><s>=</s></b><div class="hall"><div class="big"><svg class="chair mine" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg><svg class="chair twice" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2V11h-.5a2 2 0 0 0-2 2v1.500h-9V13a2 2 0 0 0-2-2H5V5.500a2 2 0 0 1 2-2z"/><path d="M2.500 12.500h3v4h13v-4h3v5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg></div><b class="twice">2 seats</b></div>
+    </div>
+  </section>
 
-<section class="cell" id="stage">
-  <div class="sentence">
-    <label><select id="cap" aria-label="Seats left"><option value="1">One seat</option><option value="2" selected>Two seats</option></select></label> left. The app
-    <label><select id="mode" aria-label="What the app does after the timeout"><option value="fresh">retries with a new key</option><option value="retain">retries with the same key</option><option value="prune">retries with a deleted key</option><option value="late">retries, key deleted later</option><option value="wait">does not retry</option></select></label>
-    <label>and hears <select id="reply" aria-label="The service’s reply"></select></label>
-  </div>
-  <div class="verdict" id="verdict" aria-live="polite"><h2 id="result"></h2><p id="summary"></p></div>
-  <div id="timeline"></div>
-  <div class="under"><p class="why" id="explain"></p><div class="row"><button id="more">Next pair</button><button id="export">Download</button><button id="reset">Reset</button></div></div>
-</section>
+  <section class="slide" id="slide-2" hidden>
+    <h1>Check more. Still not sure.</h1>
+    <div class="proof">
+      <div class="phone list" id="askList" role="group" aria-label="What the app checks"></div>
+      <div class="piles"><div class="pile"><h2><b id="sureCount">0</b> sure</h2><div class="units" id="sure"></div></div><div class="pile doubt"><h2><b id="doubtCount">115</b> not sure</h2><div class="units" id="doubt"></div></div></div>
+    </div>
+  </section>
 
-<section class="split">
-  <div>
-    <h3>What the app checks</h3>
-    <div id="probes"></div>
-    <div class="row"><button id="solve" class="main">Fewest checks</button><button id="now">All early checks</button></div>
-  </div>
-  <div>
-    <h3>Every possible history</h3>
+  <section class="slide" id="slide-3" hidden>
+    <h1>What stops the second seat?</h1>
+    <div class="cards" id="cards"></div>
+  </section>
+  <div class="pager"><button id="back">Back</button><button id="next" class="main">Next</button></div>
+</div>
+
+<div class="page" id="page-explore" hidden>
+  <section class="cell" id="stage">
+    <h1 class="hide">Explore every case</h1>
+    <div class="dials"><fieldset class="seg"><legend>Seats left</legend><div><label><input type="radio" name="cap" value="1">1</label><label><input type="radio" name="cap" value="2" checked>2</label></div></fieldset><fieldset class="seg"><legend>Retry with</legend><div><label><input type="radio" name="mode" value="fresh" checked>New ID</label><label><input type="radio" name="mode" value="retain">Same ID</label><label><input type="radio" name="mode" value="prune">Forgotten ID</label><label><input type="radio" name="mode" value="late">ID forgotten later</label><label><input type="radio" name="mode" value="wait">No retry</label></div></fieldset><fieldset class="seg"><legend>App hears</legend><div id="reply"></div></fieldset></div>
+    <div class="verdict" id="verdict" aria-live="polite"><h2 id="result"></h2><p id="summary"></p></div>
+    <div id="timeline"></div>
+    <div class="under"><div class="row"><button id="now">Check all it can</button><button id="solve">Fewest checks</button></div><div class="row"><button id="more">Next pair</button><button id="export">Download</button><button id="reset">Reset</button></div></div>
+  </section>
+  <section class="cell">
+    <h2>Every case</h2>
     <div class="groups" id="groups"></div>
-    <div class="legend"><span><i class="u e0"></i>No seat</span><span><i class="u"></i>One</span><span><i class="u e2"></i>Two</span></div>
-  </div>
-</section>
-
-<section class="cell" id="more-tests">
-  <div class="tabs" role="tablist" aria-label="More tests"><button role="tab" id="tab-rules" aria-controls="rules" aria-selected="true">Write a rule</button><button role="tab" id="tab-challenge" aria-controls="challenge" aria-selected="false" tabindex="-1">Another order</button><button role="tab" id="tab-crash" aria-controls="crash" aria-selected="false" tabindex="-1">Killed worker</button><button role="tab" id="tab-boundary" aria-controls="boundary" aria-selected="false" tabindex="-1">Lost reply</button></div>
-
-  <div class="view" id="rules" role="tabpanel" aria-labelledby="tab-rules">
-    <h2>How many seats should the app report?</h2>
+    <div class="legend"><span><i class="u e0"></i>No seat</span><span><i class="u"></i>1 seat</span><span><i class="u e2"></i>2 seats</span></div>
+  </section>
+  <section class="cell" id="rules">
+    <h2>Write a rule</h2>
     <div class="panel"><div class="wide"><table><thead id="ruleHead"></thead><tbody id="ruleRows"></tbody></table></div>
       <div class="foot"><div class="row"><button id="checkRule" class="main">Test</button><button id="bestRule">Safest rule</button><button id="exportRule">Download</button></div><p id="score" aria-live="polite"></p></div></div>
-  </div>
-
-  <div class="view" id="challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
-    <h2>A second order looks like a duplicate</h2>
+  </section>
+  <section class="cell" id="challenge">
+    <h2>Another order looks the same</h2>
     <div id="challengeTimeline"></div>
-  </div>
+  </section>
+</div>
 
-  <div class="view" id="crash" role="tabpanel" aria-labelledby="tab-crash" hidden>
-    <div class="sentence"><label><select id="kc" aria-label="Seats left"><option value="2">Two seats</option><option value="1">One seat</option></select></label> left. Retry <label><select id="kr" aria-label="When the retry comes"><option value="after">after</option><option value="before">before</option></select></label> the record expires. Booking <label><select id="kg" aria-label="Booking rule"><option value="0">takes any seat</option><option value="1">checks the order first</option></select></label></div>
-    <div class="panel scroll"><table><thead><tr><th>First worker</th><th>Retry hears</th><th>Record</th><th>Seats seen</th><th>Seats in the end</th></tr></thead><tbody id="crashRows"></tbody></table></div>
-    <div class="under"><p id="crashNote" class="why" aria-live="polite"></p><div class="row"><button id="downloadCrash">Download</button></div></div>
-    <p class="note" id="crashScope"></p>
-  </div>
-
-  <div class="view" id="boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden>
-    <div class="sentence"><label><select id="bc" aria-label="Seats left"><option value="2">Two seats</option><option value="1">One seat</option></select></label> left. <label><select id="br" aria-label="Between the attempts"><option value="0">Nobody else books</option><option value="1">Pat tries to book</option></select></label> Booking <label><select id="bg" aria-label="Booking rule"><option value="0">takes any seat</option><option value="1">checks the order first</option></select></label></div>
-    <div class="panel scroll"><table><thead><tr><th>First call stopped</th><th>Seats before retry</th><th>Record</th><th>Retry hears</th><th>Seats in the end</th></tr></thead><tbody id="boundaryRows"></tbody></table></div>
-    <div class="under"><p id="interpret" class="why" aria-live="polite"></p><div class="row"><button id="downloadBoundary">Download</button></div></div>
-    <p class="note">Powertools for AWS Lambda 3.42.1, run locally. Same result on SQLite and DuckDB.</p>
-  </div>
-</section>
-
-<details class="cell help" id="notes"><summary>How it works</summary>
-  <ul>
-    <li>The app looks once before the retry and once after. The first request can land at any time.</li>
-    <li>A saved key returns the first reply. A deleted key counts as new.</li>
-    <li>Histories with the same answers share a group. A group with two outcomes is in doubt.</li>
-    <li>“In the end” needs proof that nothing is still on its way. A timer is not proof.</li>
-  </ul>
-</details>
+<div class="page" id="page-tests" hidden>
+  <section class="cell">
+    <h1 class="hide">Tests on a real library</h1>
+    <div class="tabs" role="tablist" aria-label="Tests"><button role="tab" id="tab-crash" aria-controls="crash" aria-selected="true">Killed worker</button><button role="tab" id="tab-boundary" aria-controls="boundary" aria-selected="false" tabindex="-1">Lost reply</button></div>
+    <div class="view" id="crash" role="tabpanel" aria-labelledby="tab-crash">
+      <h2 id="crashNote" aria-live="polite"></h2>
+      <div class="dials"><fieldset class="seg"><legend>Seats left</legend><div><label><input type="radio" name="kc" value="1">1</label><label><input type="radio" name="kc" value="2" checked>2</label></div></fieldset><fieldset class="seg"><legend>Retry</legend><div><label><input type="radio" name="kr" value="before">Early</label><label><input type="radio" name="kr" value="after" checked>After ID is forgotten</label></div></fieldset><fieldset class="seg"><legend>One seat per order</legend><div><label><input type="radio" name="kg" value="0" checked>Off</label><label><input type="radio" name="kg" value="1">On</label></div></fieldset></div>
+      <div class="panel wide"><table><thead id="crashHead"></thead><tbody id="crashRows"></tbody></table></div>
+      <div class="under"><p class="note" id="crashScope"></p><div class="row"><button id="downloadCrash">Download</button></div></div>
+    </div>
+    <div class="view" id="boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden>
+      <h2 id="interpret" aria-live="polite"></h2>
+      <div class="dials"><fieldset class="seg"><legend>Seats left</legend><div><label><input type="radio" name="bc" value="1">1</label><label><input type="radio" name="bc" value="2" checked>2</label></div></fieldset><fieldset class="seg"><legend>Pat books too</legend><div><label><input type="radio" name="br" value="0" checked>No</label><label><input type="radio" name="br" value="1">Yes</label></div></fieldset><fieldset class="seg"><legend>One seat per order</legend><div><label><input type="radio" name="bg" value="0" checked>Off</label><label><input type="radio" name="bg" value="1">On</label></div></fieldset></div>
+      <div class="panel wide"><table><thead id="boundaryHead"></thead><tbody id="boundaryRows"></tbody></table></div>
+      <div class="under"><p class="note">Powertools for AWS Lambda 3.42.1, run locally. Same result on SQLite and DuckDB.</p><div class="row"><button id="downloadBoundary">Download</button></div></div>
+    </div>
+  </section>
+</div>
 </main>
 <footer class="note"><span id="audit"></span><a href="https://github.com/ojusave/retrylab#reproduce-the-experiments">Run it yourself</a></footer>
 </div>
@@ -351,7 +425,9 @@ const labels={
 const short={F:'First request',owner:'Seats',original:'First request',key:'Saved reply',other:'Other order',
   settledOwner:'Seats',settledOther:'Other order',settledOriginal:'First request'};
 const keys=Object.keys(labels),early=keys.slice(0,5);
-const names={booked:'Booked',full:'Sold out',skipped:'nothing'};
+const names={booked:'Booked',full:'Sold out',skipped:'Nothing'};
+const pick=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+const put=(n,v)=>{document.querySelector('input[name="'+n+'"][value="'+v+'"]').checked=true};
 const seatWord=['no seat','one seat','two seats'];
 const say=(k,v)=>k==='key'?({booked:'Booked',full:'Sold out',absent:'None'})[v]:/owner/i.test(k)?String(v):v?'Yes':'No';
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
@@ -370,9 +446,9 @@ function plot(r){
   const gaps=[[],[],[],[]];let g=0,retry;
   for(const a of r.seq){
     if(a==='L')g=1;
-    else if(a==='Q'){g=3;if(r.mode==='late')gaps[3].push({kind:'key',text:'Key deleted'})}
+    else if(a==='Q'){g=3;if(r.mode==='late')gaps[3].push({kind:'key',text:'ID forgotten'})}
     else if(a==='R'){
-      if(r.mode==='prune')gaps[1].push({kind:'key',text:'Key deleted'});
+      if(r.mode==='prune')gaps[1].push({kind:'key',text:'ID forgotten'});
       retry={kind:kind('R'),text:r.mode==='wait'?'No retry':made.has('R')?'Retry':r.reply==='full'?'Retry, full':'Retry, saved reply'};g=2;
     }
     else gaps[g].push({kind:kind(a),text:
@@ -386,21 +462,23 @@ function timeline(target,show,ks){
   const plots=show.map(plot),at={L:['F'],Q:['owner','original','key','other'],end:['settledOwner','settledOther','settledOriginal']};
   const value=k=>{
     const [a,b]=show.map(r=>say(k,r.obs[k]));
-    return '<span>'+short[k]+' <strong'+(a===b?'>'+a:'></strong><br><strong class="diff">A '+a+'</strong> <strong class="diff">B '+b)+'</strong></span>';
+    return '<span>'+short[k]+' <strong'+(a===b?'>'+a:' class="diff">A '+a+'</strong> <strong class="diff">B '+b)+'</strong></span>';
   };
-  const got=k=>at[k].filter(x=>ks.includes(x));
+  // In Explore every check is a tick box inside the row. In the fixed example it is plain text.
+  const live=target.id==='timeline';
+  const tools=k=>live?at[k].map(x=>'<label class="pick"><input type="checkbox" id="'+x+'"'+(ks.includes(x)?' checked':'')+'>'+(ks.includes(x)?value(x):'<span>'+short[x]+'</span>')+'</label>'):at[k].filter(x=>ks.includes(x)).map(value);
+  const step=live?24:19,grow=live&&innerWidth<=760?30:step;
   const sees=[
-    {x:'start',head:'Request',lines:['<span>Timed out</span>']},
-    {x:'L',head:'First look',lines:got('L').length?got('L').map(value):['<span>No booking</span>']},
+    {x:'start',head:'First try',lines:['<span>Timed out</span>']},
+    {x:'L',head:'Before retry',lines:tools('L')},
     {x:'R',head:'Retry',lines:['<span>'+(show[0].reply==='skipped'?'Not sent':names[show[0].reply])+'</span>']},
-    {x:'Q',head:'Second look',lines:got('Q').length?got('Q').map(value):['<span>Not checked</span>']},
-    {x:'end',head:got('end').length?'In the end':'Not seen',lines:got('end').map(value)}];
-  // An answer that differs needs a second line for its two values.
-  sees.forEach(s=>s.size=s.lines.reduce((n,l)=>n+(l.includes('diff')?2:1),0));
+    {x:'Q',head:'After retry',lines:tools('Q')},
+    {x:'end',head:'Later',lines:tools('end')}];
+  sees.forEach(s=>s.size=s.lines.length);
   // Phone layout: time runs down the page, so every row needs a height in pixels.
   let y=0;const ys={},hs={};
   sees.forEach((s,i)=>{
-    ys[s.x]=y;hs[s.x]=36+19*s.size;y+=hs[s.x];
+    ys[s.x]=y;hs[s.x]=36+(s.lines[0]?.startsWith('<label')?grow:19)*s.size;y+=hs[s.x];
     if(s.x==='end')return;
     const n=Math.max(...plots.map(p=>p.gaps[i].length+(i===2?1:0)));
     s.room=Math.max(n*46,18);s.top=y;y+=s.room;
@@ -427,30 +505,29 @@ function timeline(target,show,ks){
       if(t.mine)n++;
       return '<figure>'+seat(t.mine?(n===2?'twice':'mine'):'taken')+t.who+'</figure>';
     }).join('');
-    return '<div class="lane"><div class="name"><b>History '+'AB'[i]+'</b><span>First request '+(p.late?(r.seq.indexOf('O')>r.seq.indexOf('Q')?'late':'arrives'):'lost')+'</span></div><div class="track">'+out+'</div><div class="house"><p class="'+(r.effects===2?'twice':'')+'">'+seatWord[r.effects][0].toUpperCase()+seatWord[r.effects].slice(1)+'</p><div class="seats">'+seats+'</div></div></div>';
+    return '<div class="lane"><div class="name"><b>Case '+'AB'[i]+'</b><span>First request '+(p.late?(r.seq.indexOf('O')>r.seq.indexOf('Q')?'late':'arrives'):'lost')+'</span></div><div class="track">'+out+'</div><div class="house"><p class="'+(r.effects===2?'twice':'')+'">'+seatWord[r.effects][0].toUpperCase()+seatWord[r.effects].slice(1)+'</p><div class="seats">'+seats+'</div></div></div>';
   };
   const tight=plots.some(p=>p.gaps.some(g=>g.length>3));
-  target.innerHTML='<div class="tl'+(tight?' tight':'')+'" style="--h:'+h+';--strip:'+(56+19*Math.max(...sees.map(s=>s.size)))+'px"><div class="strip"><div class="name">What the app sees</div><div class="track">'+
+  target.innerHTML='<div class="tl'+(tight?' tight':'')+'" style="--h:'+h+';--strip:'+(54+step*Math.max(...sees.map(s=>s.size)))+'px"><div class="strip"><div class="name">What the app sees</div><div class="track">'+
     ['L','R','Q','end'].map(k=>'<i class="guide" '+spot(X[k],0)+'></i>').join('')+
     sees.map(s=>'<div class="see" style="--x:'+X[s.x]+';--y:'+ys[s.x]+';--sh:'+hs[s.x]+'"><b>'+s.head+'</b>'+s.lines.join('')+'</div>').join('')+
     '</div><div class="house">Sam gets</div></div>'+show.map((r,i)=>lane(r,plots[i],i)).join('')+'</div>';
 }
 
 /* ---------- Main view ---------- */
-el('probes').innerHTML=[['First look',['F']],['Second look',['owner','original','key','other']],['In the end',['settledOwner','settledOther','settledOriginal']]]
-  .map(([t,ks])=>'<fieldset><legend>'+t+'</legend>'+ks.map(k=>'<label class="check"><input type="checkbox" id="'+k+'">'+labels[k]+'</label>').join('')+'</fieldset>').join('');
-const inputs=()=>keys.filter(k=>el(k).checked);
-const chosen=()=>data.rows.filter(r=>r.cap===+el('cap').value&&r.mode===el('mode').value);
+const on=new Set();
+const inputs=()=>keys.filter(k=>on.has(k));
+const chosen=()=>data.rows.filter(r=>r.cap===+pick('cap')&&r.mode===pick('mode'));
 const units=new Map();
 let index=0,focus=null,save;
 
 function menu(keep){
-  const prev=keep||el('reply').value,options=[...new Set(chosen().map(r=>r.reply))].sort();
-  el('reply').innerHTML=options.map(r=>'<option value="'+r+'">'+names[r]+'</option>').join('');
-  if(options.includes(prev))el('reply').value=prev;
+  const prev=keep||document.querySelector('input[name=reply]:checked')?.value,options=[...new Set(chosen().map(r=>r.reply))].sort();
+  el('reply').innerHTML=options.map(r=>'<label><input type="radio" name="reply" value="'+r+'">'+names[r]+'</label>').join('');
+  put('reply',options.includes(prev)?prev:options[0]);
 }
-function select(ks){keys.forEach(k=>el(k).checked=ks.includes(k));render()}
-function go(cap,mode,reply,ks){el('cap').value=cap;el('mode').value=mode;menu(reply);select(ks)}
+function select(ks){on.clear();ks.forEach(k=>on.add(k));render()}
+function go(cap,mode,reply,ks){put('cap',cap);put('mode',mode);menu(reply);select(ks)}
 
 function drawGroups(bins){
   const before=new Map([...units].filter(([,u])=>u.isConnected).map(([k,u])=>[k,u.getBoundingClientRect()]));
@@ -467,22 +544,18 @@ function drawGroups(bins){
     }
     const n=[0,1,2].map(e=>bin.filter(r=>r.effects===e).length);
     const text=document.createElement('span');
-    text.textContent=mixed?n.map((c,e)=>c?c+' '+['none','one','two'][e]:'').filter(Boolean).join(', '):String(bin.length);
+    text.textContent=mixed?n.map((c,e)=>c?c+' '+['with none','with 1','with 2'][e]:'').filter(Boolean).join(', '):String(bin.length);
     node.append(grid,text);
     if(mixed)node.onclick=()=>{focus=i;index=0;render(false);el('stage').scrollIntoView({block:'start'})};
     box.append(node);
   }
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!before.size)return;
-  for(const [k,u] of units){
-    const a=before.get(k);if(!a||!u.isConnected)continue;
-    const b=u.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
-    if(dx||dy)u.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,.7,.2,1)'});
-  }
+  slideUnits(units,before);
 }
 
 function render(reset=true){
   if(reset){index=0;focus=null}
-  const cap=+el('cap').value,mode=el('mode').value,reply=el('reply').value,ks=inputs();
+  const cap=+pick('cap'),mode=pick('mode'),reply=pick('reply'),ks=inputs();
   const rows=chosen().filter(r=>r.reply===reply),map=new Map();
   for(const r of rows){const id=JSON.stringify(ks.map(k=>r.obs[k]));if(!map.has(id))map.set(id,[]);map.get(id).push(r)}
   const bins=[...map.values()],pairs=[];
@@ -501,53 +574,108 @@ function render(reset=true){
   el('verdict').className='verdict'+(known?' known':'');
   Object.assign(el('verdict').dataset,{groups:bins.length,ambiguous,unresolved,total:rows.length});
   el('result').textContent=known?'The app can tell':'The app can’t tell';
-  el('summary').textContent=known?'All '+rows.length+' histories settled':unresolved+' of '+rows.length+' histories in doubt';
+  el('summary').textContent=known?'Sure in all '+rows.length+' cases':'Not sure in '+unresolved+' of '+rows.length+' cases';
   el('more').hidden=known||pairs.length<2;
+  const held=document.activeElement?.closest('#timeline')&&document.activeElement.id;
   timeline(el('timeline'),show,ks);
-
-  const differ=ks.filter(k=>show[0].obs[k]!==show[1].obs[k]),lands=show.some(r=>r.seq.indexOf('O')>r.seq.indexOf('Q')&&r.rows.some(x=>x[1]==='O'));
-  el('explain').textContent=known
-    ?(mode==='late'&&cap===2&&reply==='booked'&&ks.includes('original')&&ks.includes('settledOriginal')
-      ?'One seat, plus one if the first request books after the second look.'
-      :differ.length?'':'The reply is enough.')
-    :lands?'Same answers. The first request lands later.':'Same answers. Different seats.';
+  if(held)el(held)?.focus();
 
   const stat=data.stats.find(s=>s.cap===cap&&s.mode===mode&&s.reply===reply);
   drawGroups(bins);
   if(reset)configureRule({cap,mode,reply,probes:ks},ks,bins);
   save={audit:data.audit,selected:ks,ambiguous,unresolved,examples:show,minimalSets:stat.minimal,rows};
-  markStep(cap,mode,reply,ks);
-  if(reset&&ready)try{history.replaceState(null,'','#'+new URLSearchParams({seats:cap,retry:mode,reply,checks:ks.join('.')}))}catch{}
+  if(reset&&page==='explore')try{history.replaceState(null,'','#'+new URLSearchParams({seats:cap,retry:mode,reply,checks:ks.join('.')}))}catch{}
 }
 
-/* ---------- Guided steps, matching the paper ---------- */
-const steps=[
-  ['Predict',['2','fresh','booked',[]]],
-  ['Look closer',['2','fresh','booked',early]],
-  ['Change the contract',['2','late','booked',early]],
-  ['Break the repair',['2','fresh','booked',['settledOwner','settledOther']],'challenge']];
-el('steps').innerHTML=steps.map((s,i)=>'<li><button data-step="'+i+'"><b><i>'+(i+1)+'</i>'+s[0]+'</b></button></li>').join('');
-el('steps').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const s=steps[b.dataset.step];go(...s[1]);
-  if(s[2]){openTab(s[2]);el('more-tests').scrollIntoView({block:'start'})}
+/* ---------- Story ---------- */
+const slides=['Problem','Hidden','Checks','Fix'];
+el('steps').innerHTML=slides.map((t,i)=>'<li><button data-step="'+i+'"><b><i>'+(i+1)+'</i>'+t+'</b></button></li>').join('');
+let slide=0,timer;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const beat=['Sam opens the app.','The first request leaves.','No answer.','Sam tries again.','Booked. One seat.','The first request lands late. Two seats. The app still says Booked.'];
+function phase(n){
+  el('scene').dataset.phase=n;el('beatText').textContent=beat[n];
+  document.querySelectorAll('#beats [data-to]').forEach(b=>+b.dataset.to===(n===3?4:n)?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+}
+function play(){
+  clearTimeout(timer);
+  if(still.matches)return phase(5);
+  const wait=[600,1000,900,800,1000];let n=0;
+  const next=()=>{phase(n);if(n<5)timer=setTimeout(next,wait[n++])};next();
+}
+el('beats').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(timer);b.id==='replay'?play():phase(+b.dataset.to)};
+
+const tried=data.rows.filter(r=>r.cap===2&&r.mode==='fresh'&&r.reply==='booked');
+const asks={owner:'Seats',original:'First request',key:'Saved reply',other:'Other orders',F:'Before the retry'};
+el('askList').innerHTML=Object.entries(asks).map(([k,t])=>'<label class="ask">'+t+'<input type="checkbox" role="switch" value="'+k+'"></label>').join('');
+const chips=new Map(tried.map(r=>{const u=document.createElement('i');u.className='u';return [r.seq,u]}));
+function weigh(){
+  const ks=[...el('askList').querySelectorAll(':checked')].map(x=>x.value),bins=new Map();
+  for(const r of tried){const id=JSON.stringify(ks.map(k=>r.obs[k]));bins.has(id)?bins.get(id).push(r):bins.set(id,[r])}
+  const was=new Map([...chips].map(([k,u])=>[k,u.getBoundingClientRect()])),sure=[],doubt=[];
+  for(const b of bins.values())(new Set(b.map(r=>r.effects)).size>1?doubt:sure).push(...b);
+  el('sure').replaceChildren(...sure.map(r=>chips.get(r.seq)));el('doubt').replaceChildren(...doubt.map(r=>chips.get(r.seq)));
+  el('sureCount').textContent=sure.length;el('doubtCount').textContent=doubt.length;
+  if(!still.matches)slideUnits(chips,was);
+}
+function slideUnits(units,was){
+  for(const [k,u] of units){
+    const a=was.get(k);if(!a||!a.width||!u.isConnected)continue;
+    const b=u.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+    if(dx||dy)u.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,.7,.2,1)'});
+  }
+}
+el('askList').onchange=weigh;
+
+const twiceIn=mode=>data.rows.some(r=>r.cap===2&&r.mode===mode&&r.reply==='booked'&&r.effects===2);
+const fixes=[
+  ['New ID',twiceIn('fresh'),()=>go('2','fresh','booked',[]),['ID 1','ID 2']],
+  ['Same ID, forgotten later',twiceIn('late'),()=>go('2','late','booked',[]),['ID 1','ID 1'],1],
+  ['Same ID, remembered',twiceIn('retain'),()=>go('2','retain','booked',[]),['ID 1','ID 1']],
+  ['One seat per order',crashData.rows.some(r=>r.guard&&r.effects===2),null,['Order 1','Order 1']]];
+const mark=bad=>'<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="'+(bad?'M8 8l8 8M16 8l-8 8':'M7 12.500l3.500 3.500 6.500-7.500')+'"/></svg>';
+el('cards').innerHTML=fixes.map(([t,bad,,tags,gone],i)=>'<button class="card'+(bad?' bad':'')+'" data-fix="'+i+'"><b>'+t+'</b><div class="tags"><i'+(gone?' class="gone"':'')+'>'+tags[0]+'</i><i>'+tags[1]+'</i></div><div class="big">'+seat('mine')+seat(bad?'twice':'')+'</div><span>'+mark(bad)+(bad?'Can be two':'Never two')+'</span></button>').join('');
+el('cards').onclick=e=>{
+  const c=e.target.closest('.card');if(!c)return;
+  const act=fixes[c.dataset.fix][2];
+  setUrl(act?'explore':'crash',true);
+  if(act){show('explore');act()}else{put('kg','1');crash();show('tests');openTab('crash')}
+  scrollTo(0,0);
 };
-function markStep(cap,mode,reply,ks){
-  const now=[String(cap),mode,reply,ks.join()].join('|');
-  document.querySelectorAll('[data-step]').forEach(b=>{
-    const s=steps[b.dataset.step][1];
-    if([s[0],s[1],s[2],s[3].join()].join('|')===now)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
-  });
+function setUrl(hash,push){try{history[push?'pushState':'replaceState'](null,'','#'+hash)}catch{}}
+function turn(n,push=true){
+  if(push)scrollTo(0,0);
+  if(n>=slides.length){setUrl('explore',true);show('explore');return go('2','fresh','booked',[])}
+  slide=Math.max(0,n);clearTimeout(timer);
+  slides.forEach((_,i)=>el('slide-'+i).hidden=i!==slide);
+  document.querySelectorAll('[data-step]').forEach(b=>+b.dataset.step===slide?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  el('back').disabled=!slide;if(!slide&&document.activeElement===el('back'))el('next').focus();el('next').textContent=slide===slides.length-1?'Explore':'Next';
+  if(slide===0)play();if(slide===2)weigh();
+  setUrl('story'+(slide?'-'+(slide+1):''),push);
+}
+el('steps').onclick=e=>{const b=e.target.closest('button');if(b)turn(+b.dataset.step)};
+el('back').onclick=()=>turn(slide-1);el('next').onclick=()=>turn(slide+1);
+addEventListener('keydown',e=>{
+  if(page!=='story'||e.target.matches('input,select,[role=tab]')||e.altKey||e.metaKey||e.ctrlKey)return;
+  const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&slide+d>=0&&slide+d<slides.length)turn(slide+d);
+});
+
+/* ---------- Pages ---------- */
+let page='story';
+function show(name){
+  page=name;
+  for(const p of ['story','explore','tests'])el('page-'+p).hidden=p!==name;
+  document.querySelectorAll('.main-nav a').forEach(a=>a.hash==='#'+name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 
 /* ---------- Rule ---------- */
 function configureRule(context,ks,bins){
   const groups=bins.map(bin=>({reading:Object.fromEntries(ks.map(k=>[k,bin[0].obs[k]])),possible:[...new Set(bin.map(r=>r.effects))].sort(),rows:bin.length}));
   const total=bins.flat().length;
-  const when=k=>k==='F'?'first look':k.startsWith('settled')?'in the end':'second look';
+  const when=k=>k==='F'?'before retry':k.startsWith('settled')?'later':'after retry';
   const vary=ks.filter(k=>new Set(bins.map(b=>b[0].obs[k])).size>1); // a column that never changes says nothing
-  el('ruleHead').innerHTML='<tr><th>Count</th>'+vary.map(k=>'<th>'+short[k]+'<small>'+when(k)+'</small></th>').join('')+'<th>Answer</th></tr>';
-  el('ruleRows').innerHTML=bins.map((b,i)=>'<tr><td><b>'+b.length+'</b></td>'+vary.map(k=>'<td>'+say(k,b[0].obs[k])+'</td>').join('')+'<td><select id="guess'+i+'" aria-label="Your answer for '+b.length+' histories"><option value="?">Open</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option></select></td></tr>').join('');
+  el('ruleHead').innerHTML='<tr><th>Cases</th>'+vary.map(k=>'<th>'+short[k]+'<small>'+when(k)+'</small></th>').join('')+'<th>Answer</th></tr>';
+  el('ruleRows').innerHTML=bins.map((b,i)=>'<tr><td><b>'+b.length+'</b></td>'+vary.map(k=>'<td>'+say(k,b[0].obs[k])+'</td>').join('')+'<td><select id="guess'+i+'" aria-label="Your answer for '+b.length+' cases"><option value="?">Open</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></td></tr>').join('');
   const clear=()=>{el('score').textContent=''};
   clear();el('ruleRows').onchange=clear;
   function score(){
@@ -570,28 +698,34 @@ function configureRule(context,ks,bins){
 
 /* ---------- Library ---------- */
 const filled=(n,twice=2)=>n?'<span class="seats">'+Array.from({length:n},(_,i)=>seat(i+1===twice?'twice':'mine')).join('')+'<b>'+n+'</b></span>':'<span class="seats">'+seat('')+'<b>0</b></span>';
-const cells=(id,values)=>{const heads=[...el(id).closest('table').querySelectorAll('th')].map(h=>h.textContent);return values.map((v,i)=>'<td data-l="'+heads[i]+'">'+v+'</td>').join('')};
+// Draws a table and leaves out any middle column whose value never changes.
+function grid(name,heads,rows,style=()=>''){
+  const keep=heads.map((_,i)=>i===0||i===heads.length-1||new Set(rows.map(r=>r[i])).size>1||/^Seats/.test(heads[i]));
+  const line=(cells,tag)=>cells.filter((_,i)=>keep[i]).map(c=>'<'+tag+'>'+c+'</'+tag+'>').join('');
+  el(name+'Head').innerHTML='<tr>'+line(heads,'th')+'</tr>';
+  el(name+'Rows').innerHTML=rows.map((r,i)=>'<tr class="'+style(i)+'">'+line(r,'td')+'</tr>').join('');
+}
 const faultNames={before:'Before booking',rollback:'After rollback',after_commit:'After booking',after_return:'After saving the reply'};
 function transfer(){
-  const cases=transferRows.filter(r=>r.cap===+el('bc').value&&+r.rival===+el('br').value&&+r.guard===+el('bg').value);
-  el('boundaryRows').innerHTML=cases.map(r=>'<tr>'+cells('boundaryRows',[faultNames[r.fault],filled(r.initial),r.saved?'Saved':'Deleted',names[r.reply],filled(r.effects)])+'</tr>').join('');
+  const cases=transferRows.filter(r=>r.cap===+pick('bc')&&+r.rival===+pick('br')&&+r.guard===+pick('bg'));
+  grid('boundary',['First call stopped','Seats before retry','Record','App hears','Seats later'],cases.map(r=>[faultNames[r.fault],filled(r.initial),r.saved?'Saved':'Deleted',names[r.reply],filled(r.effects)]));
   const r=cases.find(x=>x.fault==='after_commit');
-  el('interpret').textContent=r.guard?'The order check stops the duplicate.':r.effects===2?'Booked, then lost its record. The retry books again.':'Sold out, but Sam has the seat.';
+  el('interpret').textContent=r.guard?'One seat per order stops the duplicate':r.effects===2?'One lost reply, two seats':'“Sold out”, but Sam has the seat';
   el('downloadBoundary').onclick=()=>download('retrylab-boundary.json',{powertools:'3.42.1',engines:data.audit.map(x=>[x.engine,x.version]),cases});
 }
 const crashNames={reply_lost:'Finished, reply lost',exception_after_commit:'Error after booking',kill_before_sql:'Killed before booking',kill_after_commit:'Killed after booking',kill_in_flight:'Killed, booking in flight',pause_before_sql:'Paused, resumed later'};
 const crashReplies={booked:'Booked',full:'Sold out',in_progress:'In progress'},records={COMPLETED:'Completed',INPROGRESS:'In progress'};
 function crash(){
-  const cases=crashData.rows.filter(r=>r.cap===+el('kc').value&&r.retry===el('kr').value&&+r.guard===+el('kg').value);
+  const cases=crashData.rows.filter(r=>r.cap===+pick('kc')&&r.retry===pick('kr')&&+r.guard===+pick('kg'));
   const groups={};
   for(const r of cases)(groups[[r.reply,r.record,r.seen,r.original].join('|')]??=[]).push(r);
   const twins=Object.values(groups).find(g=>new Set(g.map(r=>r.effects)).size>1)||[];
-  el('crashRows').innerHTML=cases.map(r=>'<tr class="'+(twins.includes(r)?'twin':'')+'">'+cells('crashRows',[crashNames[r.fault],crashReplies[r.reply],records[r.record]||r.record,filled(r.seen),filled(r.effects)])+'</tr>').join('');
-  el('crashNote').textContent=twins.length?'The blue rows look the same to the app.':cases.some(r=>r.reply==='full'&&r.effects)?'Sold out, but Sam has the seat.':'The order check stops every duplicate.';
+  grid('crash',['First worker','App hears','Record','Seats now','Seats later'],cases.map(r=>[crashNames[r.fault],crashReplies[r.reply],records[r.record]||r.record,filled(r.seen),filled(r.effects)]),i=>twins.includes(cases[i])?'twin':'');
+  el('crashNote').textContent=twins.length?'Blue rows: same screen, different seats':cases.some(r=>r.reply==='full'&&r.effects)?'“Sold out”, but Sam has the seat':'One seat per order stops every duplicate';
   el('downloadCrash').onclick=()=>download('retrylab-crash.json',{versions:crashData.versions,repeats:crashData.repeats,cases});
 }
 el('crashScope').textContent='Powertools for AWS Lambda 3.42.1 on a local emulator. '+crashData.repeats+' runs each on SQLite and DuckDB, all identical.';
-const tabs=['rules','challenge','crash','boundary'];
+const tabs=['crash','boundary'];
 function openTab(name,move){
   for(const t of tabs){const on=t===name;el(t).hidden=!on;el('tab-'+t).setAttribute('aria-selected',on);el('tab-'+t).tabIndex=on?0:-1}
   if(move)el('tab-'+name).focus();
@@ -602,17 +736,18 @@ for(const t of tabs){
 }
 
 /* ---------- Wiring ---------- */
-let ready=false;
-el('cap').onchange=el('mode').onchange=()=>{menu();select([])};
-el('reply').onchange=()=>select([]);
-el('probes').onchange=()=>render();
+el('stage').onchange=e=>{
+  const t=e.target;
+  if(t.name==='cap'||t.name==='mode'){menu();select([])}
+  else if(t.name==='reply')select([]);
+  else if(t.type==='checkbox'){t.checked?on.add(t.id):on.delete(t.id);render()}
+};
 el('now').onclick=()=>select(early);
 el('solve').onclick=()=>select(save.minimalSets[0]);
 el('more').onclick=()=>{index++;render(false)};
 el('reset').onclick=()=>go('2','fresh','booked',[]);
 el('export').onclick=()=>download('retrylab-case.json',save);
-for(const id of ['bc','br','bg'])el(id).onchange=transfer;
-for(const id of ['kc','kr','kg'])el(id).onchange=crash;
+el('boundary').addEventListener('change',transfer);el('crash').addEventListener('change',crash);
 el('theme').onclick=()=>{
   const root=document.documentElement,dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
   root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('retrylab-theme',root.dataset.theme)}catch{}
@@ -621,14 +756,16 @@ try{const t=localStorage.getItem('retrylab-theme');if(t)document.documentElement
 
 function open(){
   const hash=location.hash.slice(1),q=new URLSearchParams(hash);
-  if(hash==='receipt')return go('2','late','booked',early);
-  if(tabs.includes(hash)){go('2','fresh','booked',[]);openTab(hash);return el('more-tests').scrollIntoView()}
-  if(q.has('retry')&&el('mode').querySelector('[value="'+CSS.escape(q.get('retry'))+'"]'))return go(q.get('seats')==='1'?'1':'2',q.get('retry'),q.get('reply'),(q.get('checks')||'').split('.').filter(k=>keys.includes(k)));
-  go('2','fresh','booked',[]);
+  if(hash==='receipt'){show('explore');return go('2','late','booked',early)}
+  if(q.has('retry')&&document.querySelector('input[name=mode][value="'+CSS.escape(q.get('retry'))+'"]')){show('explore');return go(q.get('seats')==='1'?'1':'2',q.get('retry'),q.get('reply'),(q.get('checks')||'').split('.').filter(k=>keys.includes(k)))}
+  if(hash==='explore'){show('explore');scrollTo(0,0);return go('2','fresh','booked',[])}
+  if(hash==='tests'||tabs.includes(hash)){show('tests');scrollTo(0,0);return openTab(tabs.includes(hash)?hash:'crash')}
+  show('story');turn(+(/^story-([2-4])$/.exec(hash)?.[1]||1)-1,false);
 }
-open();ready=true;addEventListener('hashchange',open);
+go('2','fresh','booked',[]);open();addEventListener('hashchange',open);
 transfer();crash();
+let wide=innerWidth;addEventListener('resize',()=>{if((wide<=760)!==(innerWidth<=760))render(false);wide=innerWidth});
 timeline(el('challengeTimeline'),[...challengeRows].sort((a,b)=>a.effects-b.effects),[...early,'settledOwner','settledOther']);
-el('audit').textContent='1,930 constructed histories on '+list(data.audit.map(x=>x.engine+' '+x.version))+'. Not failure rates.';
+el('audit').textContent='1,930 constructed cases on '+list(data.audit.map(x=>x.engine+' '+x.version))+'. Not failure rates.';
 </script>
 </html>

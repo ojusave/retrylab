@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ojusave.github.io/retrylab/#receipt"><b>Try the demo</b></a> ·
+  <a href="https://ojusave.github.io/retrylab/"><b>Try the demo</b></a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -21,13 +21,13 @@ Sam’s agent asks for one seat. The request times out. A second worker uses the
 RetryLab lets you choose what the caller can see. Compare the two histories, write a decision rule and find the first case that breaks it.
 
 <p align="center">
-  <a href="https://ojusave.github.io/retrylab/#receipt"><img src="docs/receipt.png" alt="A timeline of two histories. The row of answers the app sees is the same for both. In history B the first request arrives later and books a second seat." width="960" /></a>
+  <a href="https://ojusave.github.io/retrylab/#receipt"><img src="docs/receipt.png" alt="A timeline of two histories. The row of answers the app sees is the same for both. In case B the first request arrives later and books a second seat." width="960" /></a>
 </p>
 <p align="center"><em>Five early checks give identical answers in 57 histories. Of those, 52 end with one booking and five end with two.</em></p>
 
 ## Run locally
 
-Open [the live demo](https://ojusave.github.io/retrylab/) or clone the repository and open `docs/index.html` in a browser. The explorer works offline with recorded SQL results. No API keys, database server or package install required.
+Open [the live demo](https://ojusave.github.io/retrylab/) or clone the repository and open `docs/index.html` in a browser. **Story** shows the problem in four pictures, **Explore** has every case and **Real tests** has the library runs. The page works offline with recorded SQL results. No API keys, database server or package install required.
 
 ```sh
 git clone https://github.com/ojusave/retrylab.git
@@ -50,11 +50,11 @@ The service saves a receipt under the request key in the same transaction as the
 | Receipt removed | No further delivery | Original arrives and books again |
 | Final count for the same instruction | **1** | **2** |
 
-1. Open the [example](https://ojusave.github.io/retrylab/#receipt). Two seats are left and the app **retries, key deleted later**. Five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
-2. Under **Write a rule**, answer **One** for the group of 57 and choose **Test** to see where it fails. Then choose **Safest rule**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
-3. Tick only **First request booked** under **In the end**. Then also tick it under **Second look**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
-4. Change the sentence to **retries with the same key**. All 167 successful retries now produce one booking. **Download** saves them as JSON.
-5. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
+1. Open the [example](https://ojusave.github.io/retrylab/#receipt). Two seats are left and **Retry with** is set to **ID forgotten later**. Five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
+2. Under **Write a rule**, answer **1** for the group of 57 and choose **Test** to see where it fails. Then choose **Safest rule**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
+3. Choose **Reset**, then **ID forgotten later**. Tick only **First request** under **Later**. Then also tick it under **After retry**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
+4. Change **Retry with** to **Same ID**. All 167 successful retries now produce one booking. **Download** saves them as JSON.
+5. Open **Real tests**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
 
 ## What the numbers mean
 
@@ -225,4 +225,4 @@ python -m playwright install chromium
 python src/check_ui.py
 ```
 
-Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the four guided steps, links to a case, rule scoring, JSON exports, both library experiments and the timeline at four screen widths. The page embeds the [Geist](https://github.com/vercel/geist-font) typefaces under the [SIL Open Font License](src/fonts/OFL.txt), so it still works offline.
+Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the four story pictures, links to a case, rule scoring, JSON exports, both library experiments and the timeline at four screen widths. The page embeds the [Geist](https://github.com/vercel/geist-font) typefaces under the [SIL Open Font License](src/fonts/OFL.txt), so it still works offline.
