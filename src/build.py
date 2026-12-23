@@ -1,9 +1,13 @@
+import base64
 import json
 from pathlib import Path
 
 base = Path(__file__).resolve().parents[1]
 (base / "docs").mkdir(exist_ok=True)
 template = (base / "src/template.html").read_text()
+for name, font in (("__SANS__", "geist"), ("__MONO__", "geist-mono")):
+    raw = (base / f"src/fonts/{font}.woff2").read_bytes()
+    template = template.replace(name, base64.b64encode(raw).decode())
 challenge = json.loads((base / "results/challenge.json").read_text())[0]["rows"]
 template = template.replace(
     "__CHALLENGE__", json.dumps(challenge).replace("<", r"\u003c")

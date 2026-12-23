@@ -21,7 +21,7 @@ Sam’s agent asks for one seat. The request times out. A second worker uses the
 RetryLab lets you choose what the caller can see. Compare the two histories, write a decision rule and find the first case that breaks it.
 
 <p align="center">
-  <a href="https://ojusave.github.io/retrylab/#receipt"><img src="docs/receipt.png" alt="Two booking histories agree on all five early checks. Only the delayed original in history B adds a second seat." width="960" /></a>
+  <a href="https://ojusave.github.io/retrylab/#receipt"><img src="docs/receipt.png" alt="A timeline of two histories. The row of answers the app sees is the same for both. In history B the first request arrives later and books a second seat." width="960" /></a>
 </p>
 <p align="center"><em>Five early checks give identical answers in 57 histories. Of those, 52 end with one booking and five end with two.</em></p>
 
@@ -50,10 +50,10 @@ The service saves a receipt under the request key in the same transaction as the
 | Receipt removed | No further delivery | Original arrives and books again |
 | Final count for the same instruction | **1** | **2** |
 
-1. Open the [example](https://ojusave.github.io/retrylab/#receipt). With two seats available and **Delete after inspection** selected, five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
-2. Open **Test a rule**. Predict one seat for that group. Inspect the first wrong answer, then choose **Show safest exact answers**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
-3. Compare **Final only** with **At inspection + final**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
-4. Switch to **Reuse a retained key**. All 167 successful retries now produce one booking. Export the evidence to inspect the histories as JSON.
+1. Open the [example](https://ojusave.github.io/retrylab/#receipt). Two seats are left and the app **retries with the same key, deleted after it looks**. Five early checks leave 57 of 167 successful histories indistinguishable. Of those 57, 52 end with one seat and five end with two.
+2. Go to **Write the app’s rule**. Answer one seat for the group of 57 and choose **Test my rule** to see where it fails. Then choose **Show the safest rule**. A rule that never guesses wrong here can answer 110 cases and must defer on 57.
+3. Compare **At the end only** with **Second look and end**. The original might have booked before the retry or after inspection. Checking only at the end leaves 79 cases ambiguous. Checking at both times resolves all 167 successful retries in this setting.
+4. Change the sentence to **retries with the same key, still saved**. All 167 successful retries now produce one booking. **Download histories** saves them as JSON.
 5. Open **Killed worker**. The same gap appears in a real library. A worker dies with its write in flight, the retry says Booked, and the first write lands afterwards.
 
 ## What the numbers mean
@@ -225,4 +225,4 @@ python -m playwright install chromium
 python src/check_ui.py
 ```
 
-Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the same-key example, rule scoring, JSON exports, storage settings, killed-worker cases and mobile layout.
+Set `CHROMIUM_BIN` to use an existing Chromium executable. The browser check exercises all 18 response classes, the four guided steps, links to a case, rule scoring, JSON exports, both library experiments and the timeline at four screen widths. The page embeds the [Geist](https://github.com/vercel/geist-font) typefaces under the [SIL Open Font License](src/fonts/OFL.txt), so it still works offline.
